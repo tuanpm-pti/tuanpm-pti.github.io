@@ -1,0 +1,61 @@
+const STORAGE_KEY = 'PTI_QLKH_V33_4_46_DB';
+    const WEB_APP_URL = 'DAN_LINK_WEB_APP_CUA_BAN_TAI_DAY'; // Ví dụ: https://script.google.com/macros/s/AKfycb.../exec
+
+    function initAppData() {
+        const todayStr = new Date().toISOString().split('T')[0];
+        if (!document.getElementById('ngayCapNhat').value) document.getElementById('ngayCapNhat').value = todayStr;
+        if (!document.getElementById('hieuLucTu').value) document.getElementById('hieuLucTu').value = todayStr;
+
+        // Nạp nhanh dữ liệu local trước để giao diện mở tức thì
+        try {
+            const raw = localStorage.getItem(STORAGE_KEY);
+            db = raw ? JSON.parse(raw).map(normalizeRecord) : [];
+        } catch (e) {
+            db = [];
+        }
+        render();
+
+        // Đồng bộ dữ liệu mới nhất từ Google Apps Script Web App
+        if (WEB_APP_URL && WEB_APP_URL.startsWith('https://')) {
+            fetch(WEB_APP_URL)
+                .then(res => res.json())
+                .then(data => {
+                    const list = Array.isArray(data) ? data : (Array.isArray(data.data) ? data.data : []);
+                    db = list.map(normalizeRecord);
+                    saveLocal();
+                    render();
+                })
+                .catch(err => {
+                    console.warn('Không tải được từ Web App, đang dùng dữ liệu local:', err);
+                });
+        } else if (typeof google !== 'undefined' && google.script && google.script.run) {
+            google.script.run.withSuccessHandler(d => {
+                db = Array.isArray(d) ? d.map(normalizeRecord) : [];
+                saveLocal();
+                render();
+            }).getCustomers();
+        }
+    }
+
+    function syncRecordToCloud(record, action = 'save') {
+        saveLocal();
+        if (WEB_APP_URL && WEB_APP_URL.startsWith('https://')) {
+            fetch(WEB_APP_URL, {
+                method: 'POST',
+                body: JSON.stringify({ action: action, record: record })
+            })
+            .then(res => res.text())
+            .then(txt => {
+                console.log('Đồng bộ Web App:', action, txt);
+            })
+            .catch(err => {
+                console.error('Lỗi gửi dữ liệu lên Web App:', err);
+            });
+        } else if (typeof google !== 'undefined' && google.script && google.script.run) {
+            if (action === 'delete') {
+                google.script.run.deleteCustomer(record.id);
+            } else {
+                google.script.run.saveCustomer(record);
+            }
+        }
+    }
