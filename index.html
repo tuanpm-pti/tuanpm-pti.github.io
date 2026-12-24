@@ -53,7 +53,7 @@
         <div class="d-flex align-items-center flex-wrap gap-2">
             <button type="button" onclick="exportExcel()" class="btn btn-sm btn-success fw-bold">Tải Xuống File Excel</button>
             <button type="button" onclick="exportContactsVCF()" class="btn btn-sm btn-info fw-bold text-white">📲 Tải Danh Bạ (VCF)</button>
-            <button type="button" onclick="reloadFromCloud()" class="btn btn-sm btn-outline-primary fw-bold">⟳ Đồng bộ lại</button>
+            <button type="button" onclick="reloadFromCloud(false)" class="btn btn-sm btn-outline-primary fw-bold">⟳ Đồng bộ lại</button>
             <span id="syncBadge" class="badge bg-secondary">Chế độ: Local</span>
         </div>
         <div class="text-danger fw-bold fs-6">V33.4.46: Ngăn chặn chọn trùng hợp đồng đã TT</div>
@@ -115,7 +115,7 @@
                 </li>
             </ul>
         </div>
-        
+
         <div class="card-body p-0 border border-top-0 rounded-bottom bg-white">
             <div class="tab-content">
                 <!-- ================= TAB 1: TỔNG HỢP ================= -->
@@ -209,9 +209,8 @@
                         <div class="row g-2 align-items-center">
                             <div class="col-md-4"><input type="text" id="searchRenText" class="form-control form-control-sm border-danger fw-bold" placeholder="🔍 Tên khách hàng, Biển số..." onkeyup="filterRenData()"></div>
                             <div class="col-md-2"><select id="searchRenTimeType" class="form-select form-select-sm border-danger fw-bold" onchange="changeRenTimeType()"><option value="date">Lọc theo Ngày</option><option value="month">Lọc theo Tháng</option><option value="number">Lọc theo Năm</option></select></div>
-                            <div class="col-md-3 d-flex align-items-center"><label class="me-2 text-danger fw-bold small">Từ:</label><input type="date" id="searchRenDateFrom" class="form-control form-control-sm border-danger" onchange="filterRenData()" title="Lọc theo Ngày tới hạn của Năm nay"></div>
-                            <div class="col-md-3 d-flex align-items-center"><label class="me-2 text-danger fw-bold small">Đến:</label><input type="date" id="searchRenDateTo" class="form-control form-control-sm border-danger" onchange="filterRenData()" title="Lọc theo Ngày tới hạn của Năm nay"></div>
-                            
+                            <div class="col-md-3 d-flex align-items-center"><label class="me-2 text-danger fw-bold small">Từ:</label><input type="date" id="searchRenDateFrom" class="form-control form-control-sm border-danger" onchange="filterRenData()"></div>
+                            <div class="col-md-3 d-flex align-items-center"><label class="me-2 text-danger fw-bold small">Đến:</label><input type="date" id="searchRenDateTo" class="form-control form-control-sm border-danger" onchange="filterRenData()"></div>
                             <div class="col-md-12 d-flex gap-2 mt-2 flex-wrap">
                                 <span class="fw-bold text-secondary d-flex align-items-center small">Lọc Nhanh:</span>
                                 <button type="button" class="btn btn-sm btn-outline-secondary fw-bold active-btn" onclick="quickRenFilter('all', this)">Tất cả</button>
@@ -238,7 +237,7 @@
                             <h5 class="fw-bold text-success m-0">BẢNG KÊ CHỜ XÁC NHẬN THANH TOÁN</h5>
                             <button type="button" class="btn btn-sm btn-outline-danger fw-bold" onclick="clearCart()">Xóa giỏ tạm</button>
                         </div>
-                        
+
                         <div class="d-flex justify-content-center mb-4">
                             <div class="btn-group shadow-sm" role="group">
                                 <input type="radio" class="btn-check" name="payMode" id="payModeSale" autocomplete="off" checked onchange="switchPaymentMode('sale')">
@@ -281,7 +280,7 @@
                                 <div class="p-3 border border-info rounded" style="background-color:#f0f9ff;">
                                     <h6 class="text-info fw-bold mb-2">✅ XÁC NHẬN THANH TOÁN CHO SALE</h6>
                                     <div class="d-flex gap-2">
-                                        <input type="date" id="cartSaleDate" class="form-control" title="Chọn ngày thanh toán (Để trống lấy hôm nay)">
+                                        <input type="date" id="cartSaleDate" class="form-control">
                                         <button type="button" class="btn btn-info text-white fw-bold w-100" onclick="processCartPayment('sale')">Xác Nhận SALE Đã TT</button>
                                     </div>
                                     <small class="text-muted mt-1 d-block">Đơn bên dưới sẽ được chuyển thành "Đã TT" cho Sale.</small>
@@ -291,7 +290,7 @@
                                 <div class="p-3 border border-secondary rounded" style="background-color:#f8f9fa;">
                                     <h6 class="text-secondary fw-bold mb-2">✅ XÁC NHẬN THANH TOÁN CHO CÁN BỘ</h6>
                                     <div class="d-flex gap-2">
-                                        <input type="date" id="cartCbDate" class="form-control" title="Chọn ngày thanh toán (Để trống lấy hôm nay)">
+                                        <input type="date" id="cartCbDate" class="form-control">
                                         <button type="button" class="btn btn-secondary text-white fw-bold w-100" onclick="processCartPayment('cb')">Xác Nhận CÁN BỘ Đã TT</button>
                                     </div>
                                     <small class="text-muted mt-1 d-block">Đơn bên dưới sẽ được chuyển thành "Đã TT" cho Cán bộ.</small>
@@ -314,7 +313,7 @@
 
 <script>
     const STORAGE_KEY = 'PTI_QLKH_V33_4_46_DB';
-    const WEB_APP_URL = 'script.google.com/macros/s/AKfycbwzaakTFlmlzAJRTNW1mV09D6X8qfEXViQ_XvvTlqdPJ4YPW0TXIkeXGJntP4UcI2Xj/exec'; // Dán URL Web App Google Apps Script dạng https://script.google.com/macros/s/.../exec
+    const WEB_APP_URL = ''; // Dán URL Web App Google Apps Script dạng https://script.google.com/macros/s/.../exec
 
     let db = [];
     let activeQuickRenType = 'all';
@@ -375,8 +374,17 @@
     function reloadFromCloud(silent = false) {
         if (hasValidWebAppUrl()) {
             setSyncBadge('Đang đồng bộ...', 'bg-warning text-dark');
-            fetch(WEB_APP_URL)
-                .then(res => res.json())
+            const url = WEB_APP_URL + (WEB_APP_URL.includes('?') ? '&' : '?') + '_t=' + Date.now();
+            fetch(url, { method: 'GET', redirect: 'follow' })
+                .then(async res => {
+                    const text = await res.text();
+                    if (!res.ok) throw new Error('HTTP ' + res.status);
+                    try {
+                        return JSON.parse(text);
+                    } catch (e) {
+                        throw new Error('Phản hồi không phải JSON: ' + text.slice(0, 120));
+                    }
+                })
                 .then(data => {
                     const list = Array.isArray(data) ? data : (Array.isArray(data && data.data) ? data.data : []);
                     db = list.map(normalizeRecord);
@@ -389,9 +397,9 @@
                     setSyncBadge('Đã nối Google Sheet', 'bg-success');
                 })
                 .catch(err => {
-                    console.warn('Không tải được từ Web App, dùng dữ liệu local:', err);
+                    console.warn('Lỗi đồng bộ Web App:', err);
                     setSyncBadge('Local (Lỗi kết nối)', 'bg-danger');
-                    if (!silent) alert('Không tải được từ Web App. Đang dùng dữ liệu local trên trình duyệt.');
+                    if (!silent) alert('Không tải được từ Web App: ' + err.message);
                 });
         } else if (typeof google !== 'undefined' && google.script && google.script.run) {
             google.script.run.withSuccessHandler(d => {
@@ -410,6 +418,7 @@
         const tienThu = phi - tienHH;
         return {
             id: (item && item.id) || ('HD_' + Date.now() + '_' + idx + '_' + Math.random().toString(36).slice(2, 6)),
+            _rowIndex: item && item._rowIndex ? Number(item._rowIndex) : undefined,
             ngayCapNhat: cleanStr(item && item.ngayCapNhat || ''),
             nghiepVu: cleanStr(item && item.nghiepVu || 'Vật chất'),
             tenKhach: cleanStr(item && item.tenKhach || ''),
@@ -443,9 +452,15 @@
         if (hasValidWebAppUrl()) {
             fetch(WEB_APP_URL, {
                 method: 'POST',
+                redirect: 'follow',
+                headers: { 'Content-Type': 'text/plain;charset=utf-8' },
                 body: JSON.stringify({ action: action, record: record })
             })
-            .then(res => res.text())
+            .then(async res => {
+                const txt = await res.text();
+                if (!res.ok) throw new Error('HTTP ' + res.status);
+                return txt;
+            })
             .then(() => setSyncBadge('Đã nối Google Sheet', 'bg-success'))
             .catch(err => {
                 console.error('Lỗi gửi dữ liệu lên Web App:', err);
