@@ -13,14 +13,14 @@
         body { background-color: #f4f7f6; padding: 10px; font-size: 0.85rem; }
         .card { border: none; border-radius: 8px; box-shadow: 0 2px 8px rgba(0,0,0,0.1); margin-bottom: 12px; }
         .ai-box { background-color: #e7f3ef; border: 1px dashed #2ecc71; padding: 10px; border-radius: 6px; }
+        .warning-row { background-color: #fff3cd !important; }
         .cursor-pointer { cursor: pointer; transition: background-color 0.2s; }
-        .form-select-inline { background-color: transparent; border: 1px solid #ced4da; font-weight: bold; cursor: pointer; }
+        .form-select-inline { background-color: #fff; border: 1px solid #ced4da; font-weight: bold; cursor: pointer; }
         .input-ghi-chu { background-color: transparent; border: 1px dashed transparent; text-align: center; transition: 0.3s; width: 100%; }
         .input-ghi-chu:hover { border: 1px dashed #adb5bd; background-color: #fff; }
         .input-ghi-chu:focus { border: 1px solid #0d6efd; background-color: #fff; outline: none; box-shadow: 0 0 5px rgba(13,110,253,0.25); }
-        .bg-unpaid-sale { background-color: #e0f7fa !important; }
-        .bg-unpaid-cb { background-color: #ffc0cb !important; }
-        .bg-unpaid-both { background-color: #ffe0b2 !important; }
+        .bg-unpaid { background-color: #FFC0CB !important; }
+        .bg-unpaid td { background-color: #FFC0CB !important; }
         .row-paid-locked { background-color: #f1f3f5 !important; color: #6c757d; }
         #loginOverlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%); z-index: 9999; display: flex; justify-content: center; align-items: center; flex-direction: column; }
         .login-box { background: white; padding: 40px; border-radius: 15px; box-shadow: 0 10px 30px rgba(0,0,0,0.3); text-align: center; width: 400px; max-width: 95vw; }
@@ -33,6 +33,7 @@
         .date-filter-box { background-color: #fff3cd; border: 1px solid #ffecb5; border-radius: 6px; padding: 8px; }
         .chk-large { transform: scale(1.5); cursor: pointer; }
         .chk-large:disabled { cursor: not-allowed; opacity: 0.45; }
+        .inline-date { width: 124px; padding: 2px 4px; font-size: 0.78rem; }
     </style>
 </head>
 <body>
@@ -43,7 +44,7 @@
         <p class="text-muted mb-4">Mật khẩu quản trị (Admin: tuanpm)</p>
         <input type="password" id="passInput" class="form-control mb-3 text-center fs-5" placeholder="Nhập mật khẩu..." onkeypress="if(event.key === 'Enter') checkPass()">
         <button type="button" onclick="checkPass()" class="btn btn-primary w-100 fw-bold fs-5">ĐĂNG NHẬP</button>
-        <p id="passError" class="text-danger mt-3 fw-bold" style="display:none;">Sai mật khẩu!</p>
+        <p id="passError" class="text-danger mt-3 fw-bold" style="display:none;">❌ Sai mật khẩu!</p>
     </div>
 </div>
 
@@ -53,31 +54,18 @@
     <div class="card p-2 d-flex flex-row flex-wrap justify-content-between align-items-center gap-2 mb-2">
         <div class="d-flex align-items-center flex-wrap gap-2">
             <button type="button" onclick="exportExcel()" class="btn btn-sm btn-success fw-bold">Tải Xuống File Excel</button>
-            <button type="button" onclick="exportContactsVCF()" class="btn btn-sm btn-info fw-bold text-white">Tải Danh Bạ (VCF)</button>
-            <button type="button" onclick="reloadFromCloud(false)" class="btn btn-sm btn-outline-primary fw-bold">Đồng bộ lại</button>
+            <button type="button" onclick="exportContactsVCF()" class="btn btn-sm btn-info fw-bold text-white">📲 Tải Danh Bạ (VCF)</button>
+            <button type="button" onclick="reloadFromCloud(false)" class="btn btn-sm btn-outline-primary fw-bold">⟳ Đồng bộ lại</button>
             <span id="syncBadge" class="badge bg-secondary">Chế độ: Local</span>
-            <div class="form-check form-switch ms-2">
-                <input class="form-check-input" type="checkbox" id="autoJumpCart" checked>
-                <label class="form-check-label small fw-bold" for="autoJumpCart">Tự mở tab Thanh toán khi chọn</label>
-            </div>
         </div>
         <div class="text-danger fw-bold fs-6">V33.4.46: Ngăn chặn chọn trùng hợp đồng đã TT</div>
-    </div>
-
-    <!-- CHÚ THÍCH MÀU -->
-    <div class="card p-2 mb-2 d-flex flex-row flex-wrap align-items-center gap-3 small">
-        <span class="fw-bold">Chú thích màu dòng:</span>
-        <span class="px-2 py-1 rounded bg-unpaid-sale border">Chưa TT Sale</span>
-        <span class="px-2 py-1 rounded bg-unpaid-cb border">Chưa TT Cán bộ</span>
-        <span class="px-2 py-1 rounded bg-unpaid-both border">Chưa TT cả Sale &amp; Cán bộ</span>
-        <span class="px-2 py-1 rounded row-paid-locked border">Đã TT (khóa chọn trùng)</span>
     </div>
 
     <!-- FORM THÊM MỚI -->
     <div class="card">
         <div class="card-header bg-primary text-white fw-bold d-flex justify-content-between align-items-center cursor-pointer" data-bs-toggle="collapse" data-bs-target="#collapseForm">
-            <span>Thêm Khách Hàng Mới (Nhấn để Đóng/Mở form)</span>
-            <span>▼</span>
+            <span>📝 Thêm Khách Hàng Mới (Nhấn để Đóng/Mở form)</span>
+            <span>🔽</span>
         </div>
         <div id="collapseForm" class="collapse show">
             <div class="card-body p-2">
@@ -119,11 +107,11 @@
     <div class="card border-dark">
         <div class="card-header bg-dark pt-3 pb-0 border-bottom-0">
             <ul class="nav nav-tabs card-header-tabs" id="mainTabs" role="tablist">
-                <li class="nav-item"><button class="nav-link active fw-bold text-primary" id="main-tab" data-bs-toggle="tab" data-bs-target="#main-pane" type="button">Danh Sách Tổng Hợp</button></li>
-                <li class="nav-item"><button class="nav-link fw-bold text-danger" id="renewal-tab" data-bs-toggle="tab" data-bs-target="#renewal-pane" type="button">Tái tục &amp; Tìm kiếm Hợp đồng</button></li>
+                <li class="nav-item"><button class="nav-link active fw-bold text-primary" id="main-tab" data-bs-toggle="tab" data-bs-target="#main-pane" type="button">📊 Danh Sách Tổng Hợp</button></li>
+                <li class="nav-item"><button class="nav-link fw-bold text-danger" id="renewal-tab" data-bs-toggle="tab" data-bs-target="#renewal-pane" type="button">🔔 Tái tục &amp; Tìm kiếm Hợp đồng</button></li>
                 <li class="nav-item">
                     <button class="nav-link fw-bold text-success" id="payment-tab" data-bs-toggle="tab" data-bs-target="#payment-pane" type="button">
-                        Thanh Toán Hàng Loạt
+                        💳 Thanh Toán Hàng Loạt
                         <span class="badge bg-danger rounded-pill ms-1" id="cartBadge">0</span>
                     </button>
                 </li>
@@ -132,13 +120,28 @@
 
         <div class="card-body p-0 border border-top-0 rounded-bottom bg-white">
             <div class="tab-content">
-                <!-- TAB 1: TỔNG HỢP -->
+                <!-- ================= TAB 1: TỔNG HỢP ================= -->
                 <div class="tab-pane fade show active" id="main-pane">
                     <div class="bg-white p-2 border-bottom">
                         <div class="row g-2">
-                            <div class="col-md-4"><div class="dashboard-card bg-primary text-white"><div><small>Tổng Hợp Đồng</small><h4 id="statTotalRows">0</h4></div><div class="fs-1">📑</div></div></div>
-                            <div class="col-md-4"><div class="dashboard-card bg-danger text-white"><div><small>Tổng Phí BH (Đang hiển thị)</small><h4 id="statTotalPhi">0 ₫</h4></div><div class="fs-1">💰</div></div></div>
-                            <div class="col-md-4"><div class="dashboard-card bg-success text-white"><div><small>Tổng Tiền Thu Thực Tế</small><h4 id="statTotalThu">0 ₫</h4></div><div class="fs-1">💵</div></div></div>
+                            <div class="col-md-4">
+                                <div class="dashboard-card bg-primary text-white">
+                                    <div><small>Tổng Hợp Đồng</small><h4 id="statTotalRows">0</h4></div>
+                                    <div class="fs-1">📑</div>
+                                </div>
+                            </div>
+                            <div class="col-md-4">
+                                <div class="dashboard-card bg-danger text-white">
+                                    <div><small>Tổng Phí BH (Đang hiển thị)</small><h4 id="statTotalPhi">0 ₫</h4></div>
+                                    <div class="fs-1">💰</div>
+                                </div>
+                            </div>
+                            <div class="col-md-4">
+                                <div class="dashboard-card bg-success text-white">
+                                    <div><small>Tổng Tiền Thu Thực Tế</small><h4 id="statTotalThu">0 ₫</h4></div>
+                                    <div class="fs-1">💵</div>
+                                </div>
+                            </div>
                         </div>
                     </div>
 
@@ -146,13 +149,22 @@
                         <div class="row g-2 filter-bar">
                             <div class="col-md-12">
                                 <div class="date-filter-box d-flex align-items-center flex-wrap gap-2">
-                                    <span class="text-danger fw-bold small">LỌC DOANH THU THEO NGÀY CẤP (Hiệu lực từ):</span>
-                                    <div class="d-flex align-items-center gap-1"><label class="small fw-bold">Từ ngày</label><input type="date" id="filterDoanhThuTu" class="form-control form-control-sm border-danger" onchange="filterData()"></div>
-                                    <div class="d-flex align-items-center gap-1"><label class="small fw-bold">Đến ngày</label><input type="date" id="filterDoanhThuDen" class="form-control form-control-sm border-danger" onchange="filterData()"></div>
-                                    <button type="button" class="btn btn-sm btn-outline-danger fw-bold ms-auto" onclick="document.getElementById('filterDoanhThuTu').value=''; document.getElementById('filterDoanhThuDen').value=''; filterData();">Xóa lọc ngày</button>
+                                    <span class="text-danger fw-bold small">📅 LỌC DOANH THU THEO NGÀY CẤP (Hiệu lực từ):</span>
+                                    <div class="d-flex align-items-center gap-1">
+                                        <label class="small fw-bold">Từ ngày</label>
+                                        <input type="date" id="filterDoanhThuTu" class="form-control form-control-sm border-danger" onchange="filterData()">
+                                    </div>
+                                    <div class="d-flex align-items-center gap-1">
+                                        <label class="small fw-bold">Đến ngày</label>
+                                        <input type="date" id="filterDoanhThuDen" class="form-control form-control-sm border-danger" onchange="filterData()">
+                                    </div>
+                                    <button type="button" class="btn btn-sm btn-outline-danger fw-bold ms-auto" onclick="document.getElementById('filterDoanhThuTu').value=''; document.getElementById('filterDoanhThuDen').value=''; filterData();">🔄 Xóa lọc ngày</button>
                                 </div>
                             </div>
-                            <div class="col-md-9"><input type="text" id="searchAll" class="form-control form-control-sm border-primary fw-bold" placeholder="TÌM KIẾM CHUNG (Tên Khách, Biển số, SĐT...)" onkeyup="filterData()"></div>
+
+                            <div class="col-md-9">
+                                <input type="text" id="searchAll" class="form-control form-control-sm border-primary fw-bold" placeholder="🔍 TÌM KIẾM CHUNG (Tên Khách, Biển số, SĐT...)" onkeyup="filterData()">
+                            </div>
                             <div class="col-md-3">
                                 <select id="filterNghiepVu" class="form-select form-select-sm border-primary fw-bold text-primary" onchange="filterData()">
                                     <option value="">Lọc Nghiệp vụ: Tất cả</option>
@@ -160,23 +172,25 @@
                                     <option value="TNDS">TNDS</option>
                                 </select>
                             </div>
+
                             <div class="col-md-6">
                                 <div class="p-2 border border-info rounded h-100" style="background-color: #f0f9ff;">
-                                    <div class="text-info fw-bold mb-1" style="font-size: 0.75rem;">BỘ LỌC NGUỒN SALE</div>
+                                    <div class="text-info fw-bold mb-1" style="font-size: 0.75rem;">🎯 BỘ LỌC NGUỒN SALE</div>
                                     <div class="row g-1">
-                                        <div class="col-sm-12"><input type="text" id="filterSaleName" class="form-control form-control-sm" placeholder="Nhập Tên Sale..." onkeyup="filterData()"></div>
+                                        <div class="col-sm-12"><input type="text" id="filterSaleName" class="form-control form-control-sm" placeholder="👤 Nhập Tên Sale..." onkeyup="filterData()"></div>
                                         <div class="col-sm-6"><select id="filterSaleTT" class="form-select form-select-sm" onchange="filterData()"><option value="">Tất cả Trạng thái</option><option value="Đã TT">Đã TT</option><option value="Chưa TT">Chưa TT</option></select></div>
-                                        <div class="col-sm-6"><input type="date" id="filterSaleDate" class="form-control form-control-sm" onchange="filterData()"></div>
+                                        <div class="col-sm-6"><input type="date" id="filterSaleDate" class="form-control form-control-sm" title="Lọc theo Ngày Sale TT" onchange="filterData()"></div>
                                     </div>
                                 </div>
                             </div>
+
                             <div class="col-md-6">
                                 <div class="p-2 border border-secondary rounded h-100" style="background-color: #f8f9fa;">
-                                    <div class="text-secondary fw-bold mb-1" style="font-size: 0.75rem;">BỘ LỌC CÁN BỘ QUẢN LÝ</div>
+                                    <div class="text-secondary fw-bold mb-1" style="font-size: 0.75rem;">👔 BỘ LỌC CÁN BỘ QUẢN LÝ</div>
                                     <div class="row g-1">
-                                        <div class="col-sm-12"><input type="text" id="filterCanBoName" class="form-control form-control-sm" placeholder="Nhập Tên Cán Bộ..." onkeyup="filterData()"></div>
+                                        <div class="col-sm-12"><input type="text" id="filterCanBoName" class="form-control form-control-sm" placeholder="👔 Nhập Tên Cán Bộ..." onkeyup="filterData()"></div>
                                         <div class="col-sm-6"><select id="filterCanBoTT" class="form-select form-select-sm" onchange="filterData()"><option value="">Tất cả Trạng thái</option><option value="Đã TT">Đã TT</option><option value="Chưa TT">Chưa TT</option></select></div>
-                                        <div class="col-sm-6"><input type="date" id="filterCbDate" class="form-control form-control-sm" onchange="filterData()"></div>
+                                        <div class="col-sm-6"><input type="date" id="filterCbDate" class="form-control form-control-sm" title="Lọc theo Ngày CB TT" onchange="filterData()"></div>
                                     </div>
                                 </div>
                             </div>
@@ -184,68 +198,88 @@
                     </div>
 
                     <div class="table-responsive">
-                        <table class="table table-sm table-bordered m-0" style="min-width:1950px;" id="mainTable">
+                        <table class="table table-sm table-bordered m-0" style="min-width:1980px;" id="mainTable">
                             <thead><tr class="table-light text-center align-middle"><th>STT</th><th class="table-success">Chọn TT</th><th>Nghiệp vụ</th><th>Tên khách / SĐT</th><th>Biển số / Khung</th><th>Giá trị xe</th><th>Phí BH</th><th style="width: 4%">% HH</th><th>Tiền HH</th><th class="text-success">Tiền Thu</th><th>Từ ngày</th><th>Đến ngày</th><th class="table-info">Tên Sale</th><th class="table-info">TT của Sale</th><th class="table-info">Ngày Sale TT</th><th>Cán bộ</th><th>TT Cho Cán bộ</th><th>Ngày TT CB</th><th style="width:10%">Ghi chú</th><th>Xóa</th></tr></thead>
                             <tbody id="allT"></tbody>
                         </table>
                     </div>
                 </div>
 
-                <!-- TAB 2: TÁI TỤC -->
+                <!-- ================= TAB 2: TÁI TỤC ================= -->
                 <div class="tab-pane fade" id="renewal-pane">
                     <div class="bg-light p-2 border-bottom">
                         <div class="row g-2 align-items-center">
-                            <div class="col-md-4"><input type="text" id="searchRenText" class="form-control form-control-sm border-danger fw-bold" placeholder="Tên khách hàng, Biển số..." onkeyup="filterRenData()"></div>
-                            <div class="col-md-2"><select id="searchRenTimeType" class="form-select form-select-sm border-danger fw-bold" onchange="filterRenData()"><option value="date">Lọc theo Ngày</option><option value="month">Lọc theo Tháng</option><option value="number">Lọc theo Năm</option></select></div>
-                            <div class="col-md-3 d-flex align-items-center"><label class="me-2 text-danger fw-bold small">Từ:</label><input type="date" id="searchRenDateFrom" class="form-control form-control-sm border-danger" onchange="filterRenData()"></div>
-                            <div class="col-md-3 d-flex align-items-center"><label class="me-2 text-danger fw-bold small">Đến:</label><input type="date" id="searchRenDateTo" class="form-control form-control-sm border-danger" onchange="filterRenData()"></div>
+                            <div class="col-md-4"><input type="text" id="searchRenText" class="form-control form-control-sm border-danger fw-bold" placeholder="🔍 Tên khách hàng, Biển số..." onkeyup="filterRenData()"></div>
+                            <div class="col-md-2"><select id="searchRenTimeType" class="form-select form-select-sm border-danger fw-bold" onchange="changeRenTimeType()"><option value="date">Lọc theo Ngày</option><option value="month">Lọc theo Tháng</option><option value="number">Lọc theo Năm</option></select></div>
+                            <div class="col-md-3 d-flex align-items-center"><label class="me-2 text-danger fw-bold small">Từ:</label><input type="date" id="searchRenDateFrom" class="form-control form-control-sm border-danger" onchange="filterRenData()" title="Lọc theo Ngày tới hạn của Năm nay"></div>
+                            <div class="col-md-3 d-flex align-items-center"><label class="me-2 text-danger fw-bold small">Đến:</label><input type="date" id="searchRenDateTo" class="form-control form-control-sm border-danger" onchange="filterRenData()" title="Lọc theo Ngày tới hạn của Năm nay"></div>
                             <div class="col-md-12 d-flex gap-2 mt-2 flex-wrap">
                                 <span class="fw-bold text-secondary d-flex align-items-center small">Lọc Nhanh:</span>
-                                <button type="button" class="btn btn-sm btn-outline-secondary fw-bold active" onclick="quickRenFilter('all', this)">Tất cả</button>
-                                <button type="button" class="btn btn-sm btn-outline-warning text-dark fw-bold" onclick="quickRenFilter('sap_het', this)">Sắp hết hạn (≤ 30 ngày)</button>
-                                <button type="button" class="btn btn-sm btn-outline-danger fw-bold" onclick="quickRenFilter('da_het', this)">Vừa hết hạn</button>
-                                <button type="button" class="btn btn-sm btn-outline-primary fw-bold" onclick="quickRenFilter('ky_niem', this)">Kỷ niệm tới chu kỳ</button>
+                                <button type="button" class="btn btn-sm btn-outline-secondary fw-bold active-btn" onclick="quickRenFilter('all', this)">Tất cả</button>
+                                <button type="button" class="btn btn-sm btn-outline-warning text-dark fw-bold" onclick="quickRenFilter('sap_het', this)">⏳ Sắp hết hạn (≤ 30 ngày)</button>
+                                <button type="button" class="btn btn-sm btn-outline-danger fw-bold" onclick="quickRenFilter('da_het', this)">🚨 Vừa hết hạn</button>
+                                <button type="button" class="btn btn-sm btn-outline-primary fw-bold" onclick="quickRenFilter('ky_niem', this)">🎂 Kỷ niệm tới chu kỳ</button>
                             </div>
                         </div>
                     </div>
                     <div class="table-responsive p-0">
                         <table class="table table-sm table-bordered m-0" style="min-width:2000px;" id="renTable">
-                            <thead><tr class="table-warning text-center align-middle"><th>STT</th><th>Nghiệp vụ</th><th>Tên khách / SĐT</th><th>Biển số / Khung</th><th>Giá trị xe</th><th>Phí BH</th><th style="width: 4%">% HH</th><th>Tiền HH</th><th class="text-success">Tiền Thu</th><th>Từ ngày</th><th>Đến ngày</th><th class="table-info">Tên Sale</th><th class="table-info">TT của Sale</th><th class="table-info">Ngày Sale TT</th><th>Cán bộ</th><th>TT Cho Cán bộ</th><th>Ngày TT CB</th><th style="width:10%">Ghi chú</th><th>Trạng thái</th><th>Xóa</th></tr></thead>
+                            <thead><tr class="table-warning text-center align-middle">
+                                <th>STT</th><th>Nghiệp vụ</th><th>Tên khách / SĐT</th><th>Biển số / Khung</th><th>Giá trị xe</th><th>Phí BH</th><th style="width: 4%">% HH</th><th>Tiền HH</th><th class="text-success">Tiền Thu</th><th>Từ ngày</th><th>Đến ngày</th><th class="table-info">Tên Sale</th><th class="table-info">TT của Sale</th><th class="table-info">Ngày Sale TT</th><th>Cán bộ</th><th>TT Cho Cán bộ</th><th>Ngày TT CB</th><th style="width:10%">Ghi chú</th><th>Trạng thái</th><th>Xóa</th>
+                            </tr></thead>
                             <tbody id="renT"></tbody>
                         </table>
                     </div>
                 </div>
 
-                <!-- TAB 3: THANH TOÁN -->
+                <!-- ================= TAB 3: THANH TOÁN ================= -->
                 <div class="tab-pane fade" id="payment-pane">
                     <div class="bg-white p-3 border-bottom">
-                        <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-3">
-                            <h5 class="fw-bold text-success m-0">BẢNG KÊ CHỜ XÁC NHẬN THANH TOÁN</h5>
-                            <button type="button" class="btn btn-sm btn-outline-danger fw-bold" onclick="clearCart()">Xóa giỏ tạm</button>
-                        </div>
+                        <h5 class="fw-bold text-success text-center mb-3">BẢNG KÊ CHỜ XÁC NHẬN THANH TOÁN</h5>
 
                         <div class="d-flex justify-content-center mb-4">
                             <div class="btn-group shadow-sm" role="group">
                                 <input type="radio" class="btn-check" name="payMode" id="payModeSale" autocomplete="off" checked onchange="switchPaymentMode('sale')">
-                                <label class="btn btn-outline-info fw-bold px-4" for="payModeSale">DÀNH CHO SALE</label>
+                                <label class="btn btn-outline-info fw-bold px-4" for="payModeSale">👤 DÀNH CHO SALE</label>
+
                                 <input type="radio" class="btn-check" name="payMode" id="payModeCb" autocomplete="off" onchange="switchPaymentMode('cb')">
-                                <label class="btn btn-outline-secondary fw-bold px-4" for="payModeCb">DÀNH CHO CÁN BỘ</label>
+                                <label class="btn btn-outline-secondary fw-bold px-4" for="payModeCb">👔 DÀNH CHO CÁN BỘ</label>
                             </div>
                         </div>
 
                         <div class="row g-3 mb-4">
-                            <div class="col-md-3"><div class="dashboard-card bg-primary text-white" style="border-radius:12px; padding:20px;"><div><small>Tổng Hợp Đồng</small><h2 class="mb-0 fw-bold" id="cartTotalRows">0</h2></div><div class="fs-1 opacity-50">📑</div></div></div>
-                            <div class="col-md-3"><div class="dashboard-card bg-danger text-white" style="border-radius:12px; padding:20px;"><div><small>Tổng Phí BH (Đang hiển thị)</small><h2 class="mb-0 fw-bold" id="cartTotalPhi">0 ₫</h2></div><div class="fs-1 opacity-50">💰</div></div></div>
-                            <div class="col-md-3"><div class="dashboard-card bg-warning text-dark" style="border-radius:12px; padding:20px;"><div><small>Tổng Hoa Hồng</small><h2 class="mb-0 fw-bold" id="cartTotalHoaHong">0 ₫</h2></div><div class="fs-1 opacity-50">🎁</div></div></div>
-                            <div class="col-md-3"><div class="dashboard-card bg-success text-white" style="border-radius:12px; padding:20px;"><div><small>Tổng Tiền Thu Thực Tế</small><h2 class="mb-0 fw-bold" id="cartTotalThu">0 ₫</h2></div><div class="fs-1 opacity-50">💵</div></div></div>
+                            <div class="col-md-3">
+                                <div class="dashboard-card bg-primary text-white" style="border-radius:12px; padding:20px;">
+                                    <div><small>Tổng Hợp Đồng</small><h2 class="mb-0 fw-bold" id="cartTotalRows">0</h2></div>
+                                    <div class="fs-1 opacity-50">📑</div>
+                                </div>
+                            </div>
+                            <div class="col-md-3">
+                                <div class="dashboard-card bg-danger text-white" style="border-radius:12px; padding:20px;">
+                                    <div><small>Tổng Phí BH (Đang hiển thị)</small><h2 class="mb-0 fw-bold" id="cartTotalPhi">0 ₫</h2></div>
+                                    <div class="fs-1 opacity-50">💰</div>
+                                </div>
+                            </div>
+                            <div class="col-md-3">
+                                <div class="dashboard-card bg-warning text-dark" style="border-radius:12px; padding:20px;">
+                                    <div><small>Tổng Hoa Hồng</small><h2 class="mb-0 fw-bold" id="cartTotalHoaHong">0 ₫</h2></div>
+                                    <div class="fs-1 opacity-50">🎁</div>
+                                </div>
+                            </div>
+                            <div class="col-md-3">
+                                <div class="dashboard-card bg-success text-white" style="border-radius:12px; padding:20px;">
+                                    <div><small>Tổng Tiền Thu Thực Tế</small><h2 class="mb-0 fw-bold" id="cartTotalThu">0 ₫</h2></div>
+                                    <div class="fs-1 opacity-50">💵</div>
+                                </div>
+                            </div>
                         </div>
 
                         <div class="row justify-content-center g-3">
                             <div class="col-md-6" id="boxActionSale">
                                 <div class="p-3 border border-info rounded" style="background-color:#f0f9ff;">
-                                    <h6 class="text-info fw-bold mb-2">XÁC NHẬN THANH TOÁN CHO SALE</h6>
+                                    <h6 class="text-info fw-bold mb-2">✅ XÁC NHẬN THANH TOÁN CHO SALE</h6>
                                     <div class="d-flex gap-2">
-                                        <input type="date" id="cartSaleDate" class="form-control">
+                                        <input type="date" id="cartSaleDate" class="form-control" title="Chọn ngày thanh toán (Để trống lấy hôm nay)">
                                         <button type="button" class="btn btn-info text-white fw-bold w-100" onclick="processCartPayment('sale')">Xác Nhận SALE Đã TT</button>
                                     </div>
                                     <small class="text-muted mt-1 d-block">Đơn bên dưới sẽ được chuyển thành "Đã TT" cho Sale.</small>
@@ -253,9 +287,9 @@
                             </div>
                             <div class="col-md-6" id="boxActionCb" style="display:none;">
                                 <div class="p-3 border border-secondary rounded" style="background-color:#f8f9fa;">
-                                    <h6 class="text-secondary fw-bold mb-2">XÁC NHẬN THANH TOÁN CHO CÁN BỘ</h6>
+                                    <h6 class="text-secondary fw-bold mb-2">✅ XÁC NHẬN THANH TOÁN CHO CÁN BỘ</h6>
                                     <div class="d-flex gap-2">
-                                        <input type="date" id="cartCbDate" class="form-control">
+                                        <input type="date" id="cartCbDate" class="form-control" title="Chọn ngày thanh toán (Để trống lấy hôm nay)">
                                         <button type="button" class="btn btn-secondary text-white fw-bold w-100" onclick="processCartPayment('cb')">Xác Nhận CÁN BỘ Đã TT</button>
                                     </div>
                                     <small class="text-muted mt-1 d-block">Đơn bên dưới sẽ được chuyển thành "Đã TT" cho Cán bộ.</small>
@@ -279,7 +313,7 @@
 <script>
     const STORAGE_KEY = 'PTI_QLKH_V33_4_46_DB';
     const CART_KEY = 'PTI_QLKH_V33_4_46_CART';
-    const WEB_APP_URL = 'https://script.google.com/macros/s/AKfycbwrnUSiDX-YrAeN3SqVsVYfDhZ2cIBwusRMQh8kirtrUZPM-QhMvLD-dS5fVNmzBAGz/exec'; // Dán link /exec của Web App Google Apps Script vào đây
+    const WEB_APP_URL = ''; // Dán link /exec của Web App Google Apps Script vào đây
 
     let db = [];
     let activeQuickRenType = 'all';
@@ -306,6 +340,7 @@
             document.getElementById('loginOverlay').style.display = 'none';
             document.getElementById('mainContent').style.display = 'block';
             initAppData();
+            setTimeout(applyStickyColumns, 200);
         } else {
             document.getElementById('passError').style.display = 'block';
         }
@@ -318,15 +353,26 @@
         if (!document.getElementById('cartSaleDate').value) document.getElementById('cartSaleDate').value = todayStr;
         if (!document.getElementById('cartCbDate').value) document.getElementById('cartCbDate').value = todayStr;
 
-        try {
-            const raw = localStorage.getItem(STORAGE_KEY);
-            db = raw ? JSON.parse(raw).map(normalizeRecord) : [];
-        } catch (e) { db = []; }
-
-        restoreCartLocal();
-        setSyncBadge('Chế độ: Local', 'bg-secondary');
-        render();
-        reloadFromCloud(true);
+        if (typeof google !== 'undefined' && google.script && google.script.run) {
+            google.script.run.withSuccessHandler(d => {
+                db = Array.isArray(d) ? d.map(normalizeRecord) : [];
+                saveLocal();
+                restoreCartLocal();
+                render();
+                setSyncBadge('Đã nối Apps Script', 'bg-success');
+            }).getCustomers();
+        } else {
+            try {
+                const raw = localStorage.getItem(STORAGE_KEY);
+                db = raw ? JSON.parse(raw).map(normalizeRecord) : [];
+            } catch (e) {
+                db = [];
+            }
+            restoreCartLocal();
+            setSyncBadge('Chế độ: Local', 'bg-secondary');
+            render();
+            reloadFromCloud(true);
+        }
     }
 
     function reloadFromCloud(silent = false) {
@@ -357,14 +403,10 @@
     function normalizeRecord(item, idx = 0) {
         const phi = Number(String((item && item.phiBaoHiem) || 0).replace(/\D/g, '')) || 0;
         const tyLe = Number((item && item.tyLeHoaHong) || 0) || 0;
-        const tienHH = (item && item.tienHoaHong !== undefined && item.tienHoaHong !== '')
-            ? (Number(String(item.tienHoaHong).replace(/\D/g, '')) || 0)
-            : Math.round(phi * tyLe / 100);
-        const tienThu = (item && item.tienThu !== undefined && item.tienThu !== '')
-            ? (Number(String(item.tienThu).replace(/\D/g, '')) || 0)
-            : (phi - tienHH);
+        const tienHH = Math.round(phi * tyLe / 100);
+        const tienThu = phi - tienHH;
         return {
-            id: String((item && item.id) || ('HD_' + Date.now() + '_' + idx)),
+            id: String((item && item.id) || ('HD_' + Date.now() + '_' + idx + '_' + Math.random().toString(36).slice(2, 6))),
             _rowIndex: item && item._rowIndex ? Number(item._rowIndex) : undefined,
             ngayCapNhat: cleanStr(item && item.ngayCapNhat || ''),
             nghiepVu: cleanStr(item && item.nghiepVu || 'Vật chất'),
@@ -408,23 +450,30 @@
 
     function syncRecordToCloud(record, action = 'save') {
         saveLocal();
-        if (!hasValidWebAppUrl()) return;
-        fetch(WEB_APP_URL, {
-            method: 'POST',
-            redirect: 'follow',
-            headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-            body: JSON.stringify({ action: action, record: record })
-        })
-        .then(async res => {
-            const txt = await res.text();
-            if (!res.ok) throw new Error('HTTP ' + res.status);
-            return txt;
-        })
-        .then(() => setSyncBadge('Đã nối Google Sheet', 'bg-success'))
-        .catch(err => {
-            console.error('Lỗi gửi dữ liệu lên Web App:', err);
-            setSyncBadge('Chờ đồng bộ lại', 'bg-warning text-dark');
-        });
+        if (hasValidWebAppUrl()) {
+            fetch(WEB_APP_URL, {
+                method: 'POST',
+                redirect: 'follow',
+                headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+                body: JSON.stringify({ action: action, record: record })
+            })
+            .then(async res => {
+                const txt = await res.text();
+                if (!res.ok) throw new Error('HTTP ' + res.status);
+                return txt;
+            })
+            .then(() => setSyncBadge('Đã nối Google Sheet', 'bg-success'))
+            .catch(err => {
+                console.error('Lỗi gửi dữ liệu lên Web App:', err);
+                setSyncBadge('Chờ đồng bộ lại', 'bg-warning text-dark');
+            });
+        } else if (typeof google !== 'undefined' && google.script && google.script.run) {
+            if (action === 'delete') {
+                google.script.run.deleteCustomer(record.id);
+            } else {
+                google.script.run.saveCustomer(record);
+            }
+        }
     }
 
     function cleanStr(str) {
@@ -437,47 +486,49 @@
         i.value = v ? Number(v).toLocaleString() : '';
     }
 
-    function formatMoney(n) { return (Number(n) || 0).toLocaleString('vi-VN') + ' ₫'; }
-
-    function getItemHoaHong(r) {
-        if (r && r.tienHoaHong !== undefined && r.tienHoaHong !== null && r.tienHoaHong !== '') return Number(r.tienHoaHong) || 0;
-        const phi = Number(String((r && r.phiBaoHiem) || 0).replace(/\D/g, '')) || 0;
-        const tyLe = Number((r && r.tyLeHoaHong) || 0) || 0;
-        return Math.round(phi * tyLe / 100);
+    function formatMoney(n) {
+        return (Number(n) || 0).toLocaleString('vi-VN') + ' ₫';
     }
 
     function formatDateDisplay(d) {
         if (!d) return '';
-        const p = String(d).split('-');
-        return p.length === 3 ? `${p[2]}/${p[1]}/${p[0]}` : d;
+        let p = String(d).split('-');
+        if (p.length === 3) return `${p[2]}/${p[1]}/${p[0]}`;
+        return d;
+    }
+
+    function toInputDateValue(d) {
+        if (!d) return '';
+        const s = String(d).trim();
+        if (/^\d{4}-\d{2}-\d{2}$/.test(s)) return s;
+        const m = s.match(/^(\d{2})\/(\d{2})\/(\d{4})$/);
+        return m ? `${m[3]}-${m[2]}-${m[1]}` : '';
     }
 
     function parseVnDateToIso(vnDate) {
         if (!vnDate) return '';
         const p = vnDate.split('/');
-        return p.length === 3 ? `${p[2]}-${p[1].padStart(2, '0')}-${p[0].padStart(2, '0')}` : '';
+        if (p.length !== 3) return '';
+        return `${p[2]}-${p[1].padStart(2, '0')}-${p[0].padStart(2, '0')}`;
     }
 
     function isAlreadyPaidForMode(item, mode = currentPaymentMode) {
         return mode === 'sale' ? item.thanhToanSale === 'Đã TT' : item.thanhToan === 'Đã TT';
     }
 
-    function isInCart(id) { return paymentCart.some(x => String(x.id) === String(id)); }
-
-    function getRowColorClass(r) {
-        const unpaidSale = r.thanhToanSale !== 'Đã TT';
-        const unpaidCb = r.thanhToan !== 'Đã TT';
-        if (isAlreadyPaidForMode(r, currentPaymentMode)) return 'row-paid-locked';
-        if (unpaidSale && unpaidCb) return 'bg-unpaid-both';
-        if (unpaidSale) return 'bg-unpaid-sale';
-        if (unpaidCb) return 'bg-unpaid-cb';
-        return '';
+    function isInCart(id) {
+        return paymentCart.some(x => String(x.id) === String(id));
     }
 
     function switchPaymentMode(mode) {
         currentPaymentMode = mode;
-        document.getElementById('boxActionSale').style.display = mode === 'sale' ? 'block' : 'none';
-        document.getElementById('boxActionCb').style.display = mode === 'cb' ? 'block' : 'none';
+        if (mode === 'sale') {
+            document.getElementById('boxActionSale').style.display = 'block';
+            document.getElementById('boxActionCb').style.display = 'none';
+        } else {
+            document.getElementById('boxActionSale').style.display = 'none';
+            document.getElementById('boxActionCb').style.display = 'block';
+        }
         paymentCart = paymentCart.filter(item => !isAlreadyPaidForMode(item, mode));
         saveCartLocal();
         renderMainTable(getFilteredMainData());
@@ -487,24 +538,24 @@
     function togglePaymentSelection(id, checked) {
         const record = db.find(x => String(x.id) === String(id));
         if (!record) return;
+
         if (isAlreadyPaidForMode(record, currentPaymentMode)) {
-            alert(`Hợp đồng "${record.tenKhach}" đã thanh toán cho ${currentPaymentMode === 'sale' ? 'Sale' : 'Cán bộ'}, không thể chọn lại.`);
+            alert(`⛔ Hợp đồng của khách "${record.tenKhach}" (${record.bienSo || 'Không BKS'}) đã thanh toán cho ${currentPaymentMode === 'sale' ? 'Sale' : 'Cán bộ'}, không thể chọn lại!`);
             renderMainTable(getFilteredMainData());
             return;
         }
+
         if (checked) {
-            if (!isInCart(record.id)) paymentCart.push(record);
+            if (isInCart(id)) {
+                alert(`⚠️ Hợp đồng của "${record.tenKhach}" đã có trong danh sách chờ thanh toán!`);
+                return;
+            }
+            paymentCart.push(record);
         } else {
-            paymentCart = paymentCart.filter(x => String(x.id) !== String(record.id));
+            paymentCart = paymentCart.filter(x => String(x.id) !== String(id));
         }
         saveCartLocal();
         renderCart();
-
-        const autoJump = document.getElementById('autoJumpCart');
-        if (checked && autoJump && autoJump.checked) {
-            const tabBtn = document.getElementById('payment-tab');
-            if (tabBtn) bootstrap.Tab.getOrCreateInstance(tabBtn).show();
-        }
     }
 
     function removeFromCart(id) {
@@ -514,43 +565,45 @@
         renderCart();
     }
 
-    function clearCart() {
-        paymentCart = [];
-        saveCartLocal();
-        renderMainTable(getFilteredMainData());
-        renderCart();
-    }
-
     function processCartPayment(mode) {
-        if (!paymentCart.length) return alert('Chưa có hợp đồng nào trong bảng kê chờ thanh toán!');
-        const chosenDate = document.getElementById(mode === 'sale' ? 'cartSaleDate' : 'cartCbDate').value || new Date().toISOString().split('T')[0];
-        let updatedCount = 0;
+        if (!paymentCart.length) {
+            alert("Chưa có hợp đồng nào trong bảng kê chờ thanh toán!");
+            return;
+        }
+        const dateInputId = mode === 'sale' ? 'cartSaleDate' : 'cartCbDate';
+        const chosenDate = document.getElementById(dateInputId).value || new Date().toISOString().split('T')[0];
 
+        let updatedCount = 0;
         paymentCart.forEach(cartItem => {
             const idx = db.findIndex(x => String(x.id) === String(cartItem.id));
-            if (idx === -1) return;
-            if (mode === 'sale' && db[idx].thanhToanSale !== 'Đã TT') {
-                db[idx].thanhToanSale = 'Đã TT';
-                db[idx].ngaySaleTT = chosenDate;
-                updatedCount++;
-                syncRecordToCloud(db[idx], 'save');
-            } else if (mode === 'cb' && db[idx].thanhToan !== 'Đã TT') {
-                db[idx].thanhToan = 'Đã TT';
-                db[idx].ngayThanhToan = chosenDate;
-                updatedCount++;
-                syncRecordToCloud(db[idx], 'save');
+            if (idx !== -1) {
+                if (mode === 'sale') {
+                    if (db[idx].thanhToanSale !== 'Đã TT') {
+                        db[idx].thanhToanSale = 'Đã TT';
+                        db[idx].ngaySaleTT = chosenDate;
+                        updatedCount++;
+                        syncRecordToCloud(db[idx], 'save');
+                    }
+                } else {
+                    if (db[idx].thanhToan !== 'Đã TT') {
+                        db[idx].thanhToan = 'Đã TT';
+                        db[idx].ngayThanhToan = chosenDate;
+                        updatedCount++;
+                        syncRecordToCloud(db[idx], 'save');
+                    }
+                }
             }
         });
 
         paymentCart = [];
         saveCartLocal();
-        alert(`Đã xác nhận thanh toán cho ${updatedCount} hợp đồng (Ngày TT: ${formatDateDisplay(chosenDate)}).`);
+        alert(`✅ Đã xác nhận thanh toán thành công cho ${updatedCount} hợp đồng (Ngày TT: ${formatDateDisplay(chosenDate)}). Các hợp đồng này đã được khóa chọn trùng.`);
         render();
     }
 
     document.getElementById('customerForm').addEventListener('submit', function (e) {
         e.preventDefault();
-        const record = normalizeRecord({
+        const rawRec = {
             ngayCapNhat: document.getElementById('ngayCapNhat').value,
             nghiepVu: document.getElementById('nghiepVu').value,
             tenKhach: document.getElementById('tenKhach').value,
@@ -570,11 +623,13 @@
             ngayThanhToan: document.getElementById('ngayThanhToan').value,
             tyLeHoaHong: document.getElementById('tyLeHoaHong').value,
             ghiChu: document.getElementById('ghiChu').value
-        }, db.length);
+        };
 
+        const record = normalizeRecord(rawRec, db.length);
         db.unshift(record);
         syncRecordToCloud(record, 'save');
         render();
+
         this.reset();
         const todayStr = new Date().toISOString().split('T')[0];
         document.getElementById('ngayCapNhat').value = todayStr;
@@ -585,63 +640,74 @@
 
     async function extractData(type) {
         const f = document.getElementById('gcnFile').files[0];
-        if (!f) return alert('Bạn chưa chọn file PDF!');
-        document.getElementById('status').innerText = 'Đang phân tích...';
+        if (!f) return alert("Bạn chưa chọn file PDF!");
+        document.getElementById('status').innerText = "⏳ Đang phân tích...";
         try {
             const buf = await f.arrayBuffer();
             const pdf = await pdfjsLib.getDocument({ data: buf }).promise;
-            let text = '';
+            let text = "";
             for (let i = 1; i <= pdf.numPages; i++) {
                 const p = await pdf.getPage(i);
                 const c = await p.getTextContent();
-                text += c.items.map(it => it.str).join(' ') + ' ';
+                text += c.items.map(it => it.str).join(' ') + " ";
             }
             const clean = (t) => t.replace(/\s+/g, ' ').trim();
-            const flatTxt = clean(text);
             const noSpace = text.replace(/\s+/g, '');
             document.getElementById('nghiepVu').value = type;
+            let flatTxt = text.replace(/\s+/g, ' ').trim();
 
-            const tenMatch = flatTxt.match(/(?:Chủ xe cơ giới|Chủ xe|Bên mua bảo hiểm|Người được bảo hiểm)\s*[:\s]*([^:]+?)(?=\s*Địa chỉ)/i);
-            document.getElementById('tenKhach').value = tenMatch ? clean(tenMatch[1]) : '';
+            let tenMatch = flatTxt.match(/(?:Chủ xe cơ giới|Chủ xe|Bên mua bảo hiểm|Người được bảo hiểm)\s*[:\s]*([^:]+?)(?=\s*Địa chỉ)/i);
+            document.getElementById('tenKhach').value = tenMatch ? clean(tenMatch[1]) : "";
 
-            const addrs = [...flatTxt.matchAll(/Địa chỉ\s*[:\s]*([^:]+?)(?=\s*(?:Điện thoại|Số điện thoại|SĐT|Số CCCD|Email|Biển số|Biển kiểm soát|Mã số thuế))/gi)];
-            document.getElementById('diaChi').value = (addrs.map(m => clean(m[1])).find(v => v.length > 5 && !/trần thái tông|cầu giấy/i.test(v))) || '';
+            let addrRegex = /Địa chỉ\s*[:\s]*([^:]+?)(?=\s*(?:Điện thoại|Số điện thoại|SĐT|Số CCCD|Email|Biển số|Biển kiểm soát|Mã số thuế))/gi;
+            let addrs = [...flatTxt.matchAll(addrRegex)];
+            let diaChiFinal = "";
+            for (let m of addrs) {
+                let val = clean(m[1]);
+                if (val.length > 5 && !val.toLowerCase().includes("trần thái tông") && !val.toLowerCase().includes("cầu giấy")) {
+                    diaChiFinal = val;
+                    break;
+                }
+            }
+            document.getElementById('diaChi').value = diaChiFinal;
 
-            const sdtMatch = flatTxt.match(/(?:Điện thoại|Số điện thoại|Email)\s*[:\s]*(0[35789]\d{8})/i);
-            document.getElementById('soDienThoai').value = sdtMatch ? sdtMatch[1] : '';
+            let sdtMatch = flatTxt.match(/(?:Điện thoại|Số điện thoại|Email)\s*[:\s]*(0[35789]\d{8})/i);
+            document.getElementById('soDienThoai').value = sdtMatch ? sdtMatch[1] : "";
 
-            const bsMatch = flatTxt.match(/(?:Biển số|Biển kiểm soát)\s*[:\s]*([0-9]{2}[A-ZĐđ][\s\.\-]*[0-9]{3,4}[\s\.\-]*[0-9]{0,2})/i);
-            document.getElementById('bienSo').value = bsMatch ? bsMatch[1].replace(/[^0-9A-ZĐđ]/gi, '').toUpperCase() : '';
+            let bsMatch = flatTxt.match(/(?:Biển số|Biển kiểm soát)\s*[:\s]*([0-9]{2}[A-ZĐđ][\s\.\-]*[0-9]{3,4}[\s\.\-]*[0-9]{0,2})/i);
+            document.getElementById('bienSo').value = bsMatch ? bsMatch[1].replace(/[^0-9A-ZĐđ]/gi, '').toUpperCase() : "";
 
-            let skValue = '';
-            const splitKhung = flatTxt.split(/(?:Số khung|Khung)/i);
+            let skValue = "";
+            let splitKhung = flatTxt.split(/(?:Số khung|Khung)/i);
             if (splitKhung.length > 1) {
-                const raw = splitKhung[1].replace(/^[\s:\/\.\-]*(?:Chassis No|ChassisNo|Khung xe)?[\s:\/\.\-]*/i, '')
-                    .split(/(?:Số máy|Engine|Loại|Năm|Màu|Trọng|Số chỗ|Sức|Dung|Biển|Ngày|Quyền|Phí|Số tiền|Tỷ lệ)/i)[0]
-                    .replace(/[^A-Z0-9]/gi, '').toUpperCase();
-                if (raw.length >= 5) skValue = raw.substring(0, 25);
+                let textAfter = splitKhung[1].replace(/^[\s:\/\.\-]*(?:Chassis No|ChassisNo|Khung xe)?[\s:\/\.\-]*/i, '');
+                let skRaw = textAfter.split(/(?:Số máy|Engine|Loại|Năm|Màu|Trọng|Số chỗ|Sức|Dung|Biển|Ngày|Quyền|Phí|Số tiền|Tỷ lệ)/i)[0];
+                let skClean = skRaw.replace(/[^A-Z0-9]/gi, '').toUpperCase();
+                if (skClean.length === 6 && skClean.startsWith('O')) { skClean = '0' + skClean.substring(1); }
+                if (skClean.length >= 5) { skValue = skClean.substring(0, 25); }
             }
             document.getElementById('soKhung').value = skValue;
 
             if (type === 'Vật chất') {
-                const gvMatch = noSpace.match(/Sốtiềnbảohiểm:(\d[\d,\.]*)/i);
-                document.getElementById('giaTriXe').value = gvMatch ? Number(gvMatch[1].replace(/\D/g, '')).toLocaleString() : '';
-                const phMatch = noSpace.match(/Tổngphíbảohiểm\(baogồmVAT\):(\d[\d,\.]*)/i);
-                document.getElementById('phiBaoHiem').value = phMatch ? Number(phMatch[1].replace(/\D/g, '')).toLocaleString() : '';
+                let gvMatch = noSpace.match(/Sốtiềnbảohiểm:(\d[\d,\.]*)/i);
+                document.getElementById('giaTriXe').value = gvMatch ? Number(gvMatch[1].replace(/\D/g, '')).toLocaleString() : "";
+                let phMatch = noSpace.match(/Tổngphíbảohiểm\(baogồmVAT\):(\d[\d,\.]*)/i);
+                document.getElementById('phiBaoHiem').value = phMatch ? Number(phMatch[1].replace(/\D/g, '')).toLocaleString() : "";
             } else {
-                const phMatch = noSpace.match(/Phíbảohiểmphảinộp\(cóVAT\):(\d[\d,\.]*)/i);
-                document.getElementById('phiBaoHiem').value = phMatch ? Number(phMatch[1].replace(/\D/g, '')).toLocaleString() : '';
+                let phMatch = noSpace.match(/Phíbảohiểmphảinộp\(cóVAT\):(\d[\d,\.]*)/i);
+                document.getElementById('phiBaoHiem').value = phMatch ? Number(phMatch[1].replace(/\D/g, '')).toLocaleString() : "";
             }
 
             document.getElementById('ngayCapNhat').value = new Date().toISOString().split('T')[0];
-            const dateMatch = flatTxt.replace(/\s+/g, '').match(/Từ.*?(\d{2}\/\d{2}\/\d{4}).*?đến.*?(\d{2}\/\d{2}\/\d{4})/i);
+            let noSpaceDate = flatTxt.replace(/\s+/g, '');
+            let dateMatch = noSpaceDate.match(/Từ.*?(\d{2}\/\d{2}\/\d{4}).*?đến.*?(\d{2}\/\d{2}\/\d{4})/i);
             if (dateMatch) {
                 document.getElementById('hieuLucTu').value = parseVnDateToIso(dateMatch[1]);
                 document.getElementById('hieuLucDen').value = parseVnDateToIso(dateMatch[2]);
             }
-            document.getElementById('status').innerText = 'Đọc PDF hoàn tất!';
+            document.getElementById('status').innerText = "✅ Đọc PDF hoàn tất!";
         } catch (err) {
-            document.getElementById('status').innerText = 'Lỗi đọc PDF: ' + err.message;
+            document.getElementById('status').innerText = "❌ Lỗi đọc PDF: " + err.message;
         }
     }
 
@@ -682,9 +748,11 @@
     }
 
     function updateDashboard(list) {
+        const totalPhi = list.reduce((s, r) => s + (Number(r.phiBaoHiem) || 0), 0);
+        const totalThu = list.reduce((s, r) => s + (Number(r.tienThu) || 0), 0);
         document.getElementById('statTotalRows').innerText = list.length;
-        document.getElementById('statTotalPhi').innerText = formatMoney(list.reduce((s, r) => s + (Number(r.phiBaoHiem) || 0), 0));
-        document.getElementById('statTotalThu').innerText = formatMoney(list.reduce((s, r) => s + (Number(r.tienThu) || 0), 0));
+        document.getElementById('statTotalPhi').innerText = formatMoney(totalPhi);
+        document.getElementById('statTotalThu').innerText = formatMoney(totalThu);
     }
 
     function updateInlineField(id, field, value) {
@@ -706,7 +774,7 @@
     }
 
     function deleteRecord(id) {
-        if (!confirm('Bạn có chắc muốn xóa hợp đồng này?')) return;
+        if (!confirm("Bạn có chắc muốn xóa hợp đồng này?")) return;
         const target = db.find(x => String(x.id) === String(id));
         db = db.filter(x => String(x.id) !== String(id));
         paymentCart = paymentCart.filter(x => String(x.id) !== String(id));
@@ -718,17 +786,21 @@
     function renderMainTable(list) {
         const tbody = document.getElementById('allT');
         if (!list.length) {
-            tbody.innerHTML = '<tr><td colspan="20" class="text-center text-muted py-4">Không có dữ liệu phù hợp</td></tr>';
+            tbody.innerHTML = `<tr><td colspan="20" class="text-center text-muted py-4">Không có dữ liệu phù hợp</td></tr>`;
             return;
         }
+
         tbody.innerHTML = list.map((r, i) => {
             const paidForCurrentMode = isAlreadyPaidForMode(r, currentPaymentMode);
             const checkedInCart = isInCart(r.id);
-            const rowClass = getRowColorClass(r);
+            const isUnpaid = (r.thanhToanSale !== 'Đã TT') || (r.thanhToan !== 'Đã TT');
+            const rowClass = isUnpaid ? 'bg-unpaid' : (paidForCurrentMode ? 'row-paid-locked' : '');
+            const modeLabel = currentPaymentMode === 'sale' ? 'Sale đã TT' : 'CB đã TT';
             const safeId = escapeHtml(r.id);
+
             const checkboxHtml = paidForCurrentMode
-                ? '<input type="checkbox" class="chk-large" disabled><div class="text-success fw-bold" style="font-size:0.68rem;">Đã TT</div>'
-                : `<input type="checkbox" class="chk-large" ${checkedInCart ? 'checked' : ''} onchange="togglePaymentSelection('${safeId}', this.checked)">`;
+                ? `<input type="checkbox" class="chk-large" disabled title="Đã thanh toán (${escapeHtml(modeLabel)}) - Không thể chọn trùng"><div class="text-success fw-bold" style="font-size:0.68rem;">Đã TT</div>`
+                : `<input type="checkbox" class="chk-large" ${checkedInCart ? 'checked' : ''} onchange="togglePaymentSelection('${safeId}', this.checked)" title="Chọn đưa vào bảng kê thanh toán">`;
 
             return `<tr class="${rowClass} align-middle">
                 <td class="text-center fw-bold">${i + 1}</td>
@@ -744,15 +816,29 @@
                 <td class="text-center">${formatDateDisplay(r.hieuLucTu)}</td>
                 <td class="text-center">${formatDateDisplay(r.hieuLucDen)}</td>
                 <td>${escapeHtml(r.tenSale)}</td>
-                <td class="text-center"><select class="form-select form-select-sm form-select-inline ${r.thanhToanSale === 'Đã TT' ? 'text-success' : 'text-danger'}" onchange="updateInlineField('${safeId}', 'thanhToanSale', this.value)"><option value="Chưa TT" ${r.thanhToanSale === 'Chưa TT' ? 'selected' : ''}>Chưa TT</option><option value="Đã TT" ${r.thanhToanSale === 'Đã TT' ? 'selected' : ''}>Đã TT</option></select></td>
-                <td class="text-center">${formatDateDisplay(r.ngaySaleTT)}</td>
+                <td class="text-center">
+                    <select class="form-select form-select-sm form-select-inline ${r.thanhToanSale === 'Đã TT' ? 'text-success' : 'text-danger'}" onchange="updateInlineField('${safeId}', 'thanhToanSale', this.value)">
+                        <option value="Chưa TT" ${r.thanhToanSale === 'Chưa TT' ? 'selected' : ''}>Chưa TT</option>
+                        <option value="Đã TT" ${r.thanhToanSale === 'Đã TT' ? 'selected' : ''}>Đã TT</option>
+                    </select>
+                </td>
+                <td class="text-center"><input type="date" class="form-control form-control-sm inline-date mx-auto" value="${toInputDateValue(r.ngaySaleTT)}" onchange="updateInlineField('${safeId}', 'ngaySaleTT', this.value)"></td>
                 <td>${escapeHtml(r.canBo)}</td>
-                <td class="text-center"><select class="form-select form-select-sm form-select-inline ${r.thanhToan === 'Đã TT' ? 'text-success' : 'text-danger'}" onchange="updateInlineField('${safeId}', 'thanhToan', this.value)"><option value="Chưa TT" ${r.thanhToan === 'Chưa TT' ? 'selected' : ''}>Chưa TT</option><option value="Đã TT" ${r.thanhToan === 'Đã TT' ? 'selected' : ''}>Đã TT</option></select></td>
-                <td class="text-center">${formatDateDisplay(r.ngayThanhToan)}</td>
+                <td class="text-center">
+                    <select class="form-select form-select-sm form-select-inline ${r.thanhToan === 'Đã TT' ? 'text-success' : 'text-danger'}" onchange="updateInlineField('${safeId}', 'thanhToan', this.value)">
+                        <option value="Chưa TT" ${r.thanhToan === 'Chưa TT' ? 'selected' : ''}>Chưa TT</option>
+                        <option value="Đã TT" ${r.thanhToan === 'Đã TT' ? 'selected' : ''}>Đã TT</option>
+                    </select>
+                </td>
+                <td class="text-center"><input type="date" class="form-control form-control-sm inline-date mx-auto" value="${toInputDateValue(r.ngayThanhToan)}" onchange="updateInlineField('${safeId}', 'ngayThanhToan', this.value)"></td>
                 <td><input type="text" class="input-ghi-chu" value="${escapeHtml(r.ghiChu)}" onchange="updateInlineField('${safeId}', 'ghiChu', this.value)"></td>
-                <td class="text-center"><button type="button" class="btn btn-sm btn-outline-danger py-0 px-2" onclick="deleteRecord('${safeId}')">Xóa</button></td>
+                <td class="text-center"><button type="button" class="btn btn-sm btn-outline-danger py-0 px-2" onclick="deleteRecord('${safeId}')">🗑</button></td>
             </tr>`;
         }).join('');
+    }
+
+    function changeRenTimeType() {
+        filterRenData();
     }
 
     function quickRenFilter(type, btn) {
@@ -766,13 +852,16 @@
         if (!r.hieuLucDen) return { key: 'unknown', label: 'Chưa có hạn', badge: 'bg-secondary' };
         const now = new Date();
         const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
-        const exp = new Date(r.hieuLucDen + 'T00:00:00');
+        const exp = new Date(toInputDateValue(r.hieuLucDen) + 'T00:00:00');
         if (isNaN(exp.getTime())) return { key: 'unknown', label: 'Chưa có hạn', badge: 'bg-secondary' };
-        const diffDays = Math.round((exp - today) / 86400000);
+
+        const diffDays = Math.round((exp - today) / (1000 * 60 * 60 * 24));
         const isAnniversary = exp.getMonth() === today.getMonth() && exp.getDate() === today.getDate() && exp.getFullYear() < today.getFullYear();
-        if (isAnniversary) return { key: 'ky_niem', label: 'Kỷ niệm tới chu kỳ', badge: 'bg-primary' };
-        if (diffDays >= 0 && diffDays <= 30) return { key: 'sap_het', label: `Còn ${diffDays} ngày`, badge: 'bg-warning text-dark' };
-        if (diffDays < 0) return { key: 'da_het', label: `Quá hạn ${Math.abs(diffDays)} ngày`, badge: 'bg-danger' };
+
+        if (isAnniversary) return { key: 'ky_niem', label: '🎂 Kỷ niệm tới chu kỳ', badge: 'bg-primary' };
+        if (diffDays >= 0 && diffDays <= 30) return { key: 'sap_het', label: `⏳ Còn ${diffDays} ngày`, badge: 'bg-warning text-dark' };
+        if (diffDays < 0 && diffDays >= -30) return { key: 'da_het', label: `🚨 Quá hạn ${Math.abs(diffDays)} ngày`, badge: 'bg-danger' };
+        if (diffDays < -30) return { key: 'da_het', label: `🚨 Đã hết hạn (${Math.abs(diffDays)}d)`, badge: 'bg-dark' };
         return { key: 'con_han', label: `Còn ${diffDays} ngày`, badge: 'bg-success' };
     }
 
@@ -780,20 +869,28 @@
         const q = document.getElementById('searchRenText').value.trim().toLowerCase();
         const fromD = document.getElementById('searchRenDateFrom').value;
         const toD = document.getElementById('searchRenDateTo').value;
+
         const rows = db.filter(r => {
             const st = getRenewalStatus(r);
-            if (activeQuickRenType !== 'all' && st.key !== activeQuickRenType) return false;
-            if (fromD && (!r.hieuLucDen || r.hieuLucDen < fromD)) return false;
-            if (toD && (!r.hieuLucDen || r.hieuLucDen > toD)) return false;
-            if (q && !`${r.tenKhach} ${r.soDienThoai} ${r.bienSo} ${r.soKhung} ${r.tenSale} ${r.canBo}`.toLowerCase().includes(q)) return false;
+            if (activeQuickRenType === 'sap_het' && st.key !== 'sap_het') return false;
+            if (activeQuickRenType === 'da_het' && st.key !== 'da_het') return false;
+            if (activeQuickRenType === 'ky_niem' && st.key !== 'ky_niem') return false;
+
+            if (fromD && (!r.hieuLucDen || toInputDateValue(r.hieuLucDen) < fromD)) return false;
+            if (toD && (!r.hieuLucDen || toInputDateValue(r.hieuLucDen) > toD)) return false;
+            if (q) {
+                const hay = `${r.tenKhach} ${r.soDienThoai} ${r.bienSo} ${r.soKhung} ${r.tenSale} ${r.canBo}`.toLowerCase();
+                if (!hay.includes(q)) return false;
+            }
             return true;
         });
 
         const tbody = document.getElementById('renT');
         if (!rows.length) {
-            tbody.innerHTML = '<tr><td colspan="20" class="text-center text-muted py-4">Không tìm thấy hợp đồng tái tục phù hợp</td></tr>';
+            tbody.innerHTML = `<tr><td colspan="20" class="text-center text-muted py-4">Không tìm thấy hợp đồng tái tục phù hợp</td></tr>`;
             return;
         }
+
         tbody.innerHTML = rows.map((r, i) => {
             const st = getRenewalStatus(r);
             const safeId = escapeHtml(r.id);
@@ -817,7 +914,7 @@
                 <td class="text-center">${formatDateDisplay(r.ngayThanhToan)}</td>
                 <td>${escapeHtml(r.ghiChu)}</td>
                 <td class="text-center"><span class="badge ${st.badge}">${escapeHtml(st.label)}</span></td>
-                <td class="text-center"><button type="button" class="btn btn-sm btn-outline-danger py-0 px-2" onclick="deleteRecord('${safeId}')">Xóa</button></td>
+                <td class="text-center"><button type="button" class="btn btn-sm btn-outline-danger py-0 px-2" onclick="deleteRecord('${safeId}')">🗑</button></td>
             </tr>`;
         }).join('');
     }
@@ -825,19 +922,36 @@
     function renderCart() {
         document.getElementById('cartBadge').innerText = paymentCart.length;
         document.getElementById('cartTotalRows').innerText = paymentCart.length;
-        document.getElementById('cartTotalPhi').innerText = formatMoney(paymentCart.reduce((s, r) => s + (Number(r.phiBaoHiem) || 0), 0));
-        document.getElementById('cartTotalHoaHong').innerText = formatMoney(paymentCart.reduce((s, r) => s + getItemHoaHong(r), 0));
-        document.getElementById('cartTotalThu').innerText = formatMoney(paymentCart.reduce((s, r) => s + (Number(r.tienThu) || 0), 0));
+        const totalPhi = paymentCart.reduce((s, r) => s + (Number(r.phiBaoHiem) || 0), 0);
+        const totalHoaHong = paymentCart.reduce((s, r) => s + (Number(r.tienHoaHong) || 0), 0);
+        const totalThu = paymentCart.reduce((s, r) => s + (Number(r.tienThu) || 0), 0);
+        document.getElementById('cartTotalPhi').innerText = formatMoney(totalPhi);
+        document.getElementById('cartTotalHoaHong').innerText = formatMoney(totalHoaHong);
+        document.getElementById('cartTotalThu').innerText = formatMoney(totalThu);
 
         const targetPersonCol = currentPaymentMode === 'sale' ? 'Tên Sale' : 'Cán bộ quản lý';
         const targetStatusCol = currentPaymentMode === 'sale' ? 'TT của Sale' : 'TT Cho Cán bộ';
-        document.getElementById('cartHead').innerHTML = `<tr class="table-success text-center align-middle"><th>STT</th><th>Nghiệp vụ</th><th>Tên khách / SĐT</th><th>Biển số</th><th>Phí BH</th><th>% HH</th><th>Tiền HH</th><th>Tiền Thu</th><th>${targetPersonCol}</th><th>${targetStatusCol}</th><th>Loại bỏ</th></tr>`;
+
+        document.getElementById('cartHead').innerHTML = `<tr class="table-success text-center align-middle">
+            <th>STT</th>
+            <th>Nghiệp vụ</th>
+            <th>Tên khách / SĐT</th>
+            <th>Biển số</th>
+            <th>Phí BH</th>
+            <th>% HH</th>
+            <th>Tiền HH</th>
+            <th>Tiền Thu</th>
+            <th>${targetPersonCol}</th>
+            <th>${targetStatusCol}</th>
+            <th>Loại bỏ</th>
+        </tr>`;
 
         const tbody = document.getElementById('cartT');
         if (!paymentCart.length) {
-            tbody.innerHTML = '<tr><td colspan="11" class="text-center text-muted py-4">Chưa chọn hợp đồng nào ở tab "Danh Sách Tổng Hợp"</td></tr>';
+            tbody.innerHTML = `<tr><td colspan="11" class="text-center text-muted py-4">Chưa chọn hợp đồng nào ở tab "Danh Sách Tổng Hợp"</td></tr>`;
             return;
         }
+
         tbody.innerHTML = paymentCart.map((r, i) => {
             const personVal = currentPaymentMode === 'sale' ? r.tenSale : r.canBo;
             const statusVal = currentPaymentMode === 'sale' ? r.thanhToanSale : r.thanhToan;
@@ -849,7 +963,7 @@
                 <td class="text-center fw-bold text-primary">${escapeHtml(r.bienSo)}</td>
                 <td class="text-end fw-bold">${formatMoney(r.phiBaoHiem)}</td>
                 <td class="text-center">${r.tyLeHoaHong}%</td>
-                <td class="text-end text-danger fw-bold">${formatMoney(getItemHoaHong(r))}</td>
+                <td class="text-end text-danger fw-bold">${formatMoney(r.tienHoaHong)}</td>
                 <td class="text-end text-success fw-bold">${formatMoney(r.tienThu)}</td>
                 <td>${personVal ? escapeHtml(personVal) : '<span class="text-muted">Chưa gán</span>'}</td>
                 <td class="text-center"><span class="badge bg-warning text-dark">${escapeHtml(statusVal)}</span></td>
@@ -858,37 +972,64 @@
         }).join('');
     }
 
-    function render() { filterData(); filterRenData(); renderCart(); }
+    function render() {
+        filterData();
+        filterRenData();
+        renderCart();
+    }
+
+    function applyStickyColumns() {}
 
     function exportExcel() {
         const rows = db.map((r, i) => ({
-            STT: i + 1, 'Ngày cập nhật': formatDateDisplay(r.ngayCapNhat), 'Nghiệp vụ': r.nghiepVu,
-            'Tên khách hàng': r.tenKhach, 'Địa chỉ': r.diaChi, 'Số điện thoại': r.soDienThoai,
-            'Biển số': r.bienSo, 'Số khung': r.soKhung, 'Giá trị xe': r.giaTriXe,
-            'Phí BH': r.phiBaoHiem, '% HH': r.tyLeHoaHong, 'Tiền HH': r.tienHoaHong, 'Tiền Thu': r.tienThu,
-            'Từ ngày': formatDateDisplay(r.hieuLucTu), 'Đến ngày': formatDateDisplay(r.hieuLucDen),
-            'Tên Sale': r.tenSale, 'TT của Sale': r.thanhToanSale, 'Ngày Sale TT': formatDateDisplay(r.ngaySaleTT),
-            'Cán bộ': r.canBo, 'TT Cho Cán bộ': r.thanhToan, 'Ngày TT CB': formatDateDisplay(r.ngayThanhToan), 'Ghi chú': r.ghiChu
+            STT: i + 1,
+            'Ngày cập nhật': formatDateDisplay(r.ngayCapNhat),
+            'Nghiệp vụ': r.nghiepVu,
+            'Tên khách hàng': r.tenKhach,
+            'Địa chỉ': r.diaChi,
+            'Số điện thoại': r.soDienThoai,
+            'Biển số': r.bienSo,
+            'Số khung': r.soKhung,
+            'Giá trị xe': r.giaTriXe,
+            'Phí BH': r.phiBaoHiem,
+            '% HH': r.tyLeHoaHong,
+            'Tiền HH': r.tienHoaHong,
+            'Tiền Thu': r.tienThu,
+            'Từ ngày': formatDateDisplay(r.hieuLucTu),
+            'Đến ngày': formatDateDisplay(r.hieuLucDen),
+            'Tên Sale': r.tenSale,
+            'TT của Sale': r.thanhToanSale,
+            'Ngày Sale TT': formatDateDisplay(r.ngaySaleTT),
+            'Cán bộ': r.canBo,
+            'TT Cho Cán bộ': r.thanhToan,
+            'Ngày TT CB': formatDateDisplay(r.ngayThanhToan),
+            'Ghi chú': r.ghiChu
         }));
         const ws = XLSX.utils.json_to_sheet(rows);
         const wb = XLSX.utils.book_new();
         XLSX.utils.book_append_sheet(wb, ws, 'KhachHangPTI');
-        XLSX.writeFile(wb, 'DanhSach_KH_PTI_V33_4_46.xlsx');
+        XLSX.writeFile(wb, `DanhSach_KH_PTI_V33_4_46.xlsx`);
     }
 
     function exportContactsVCF() {
         const contacts = db.filter(r => r.soDienThoai && r.tenKhach);
-        if (!contacts.length) return alert('Không có khách hàng nào có số điện thoại để xuất VCF!');
+        if (!contacts.length) return alert("Không có khách hàng nào có số điện thoại để xuất VCF!");
         const vcf = contacts.map(r => [
-            'BEGIN:VCARD', 'VERSION:3.0', `FN:${r.tenKhach} (${r.bienSo || r.nghiepVu})`,
+            'BEGIN:VCARD',
+            'VERSION:3.0',
+            `FN:${r.tenKhach} (${r.bienSo || r.nghiepVu})`,
             `TEL;TYPE=CELL:${r.soDienThoai.replace(/\D/g, '')}`,
             r.diaChi ? `ADR;TYPE=HOME:;;${r.diaChi}` : '',
-            `NOTE:Nghiep vu: ${r.nghiepVu} | Han: ${formatDateDisplay(r.hieuLucDen)}`, 'END:VCARD'
+            `NOTE:Nghiep vu: ${r.nghiepVu} | Han: ${formatDateDisplay(r.hieuLucDen)}`,
+            'END:VCARD'
         ].filter(Boolean).join('\r\n')).join('\r\n');
+
         const blob = new Blob([vcf], { type: 'text/vcard;charset=utf-8;' });
         const url = URL.createObjectURL(blob);
         const a = document.createElement('a');
-        a.href = url; a.download = 'DanhBa_KhachHang_PTI.vcf'; a.click();
+        a.href = url;
+        a.download = 'DanhBa_KhachHang_PTI.vcf';
+        a.click();
         URL.revokeObjectURL(url);
     }
 </script>
