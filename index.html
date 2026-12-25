@@ -15,13 +15,11 @@
         .ai-box { background-color: #e7f3ef; border: 1px dashed #2ecc71; padding: 10px; border-radius: 6px; }
         .warning-row { background-color: #fff3cd !important; }
         .cursor-pointer { cursor: pointer; transition: background-color 0.2s; }
-        .form-select-inline { background-color: #fff; border: 1px solid #ced4da; font-weight: bold; cursor: pointer; }
+        .form-select-inline { background-color: transparent; border: 1px solid #ced4da; font-weight: bold; cursor: pointer; }
         .input-ghi-chu { background-color: transparent; border: 1px dashed transparent; text-align: center; transition: 0.3s; width: 100%; }
         .input-ghi-chu:hover { border: 1px dashed #adb5bd; background-color: #fff; }
         .input-ghi-chu:focus { border: 1px solid #0d6efd; background-color: #fff; outline: none; box-shadow: 0 0 5px rgba(13,110,253,0.25); }
         .bg-unpaid { background-color: #FFC0CB !important; }
-        .bg-unpaid td { background-color: #FFC0CB !important; }
-        .row-paid-locked { background-color: #f1f3f5 !important; color: #6c757d; }
         #loginOverlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%); z-index: 9999; display: flex; justify-content: center; align-items: center; flex-direction: column; }
         .login-box { background: white; padding: 40px; border-radius: 15px; box-shadow: 0 10px 30px rgba(0,0,0,0.3); text-align: center; width: 400px; max-width: 95vw; }
         .table-responsive { max-height: 65vh; overflow-y: auto; overflow-x: auto; }
@@ -32,8 +30,6 @@
         .dashboard-card h4 { margin: 0; font-weight: bold; }
         .date-filter-box { background-color: #fff3cd; border: 1px solid #ffecb5; border-radius: 6px; padding: 8px; }
         .chk-large { transform: scale(1.5); cursor: pointer; }
-        .chk-large:disabled { cursor: not-allowed; opacity: 0.45; }
-        .inline-date { width: 124px; padding: 2px 4px; font-size: 0.78rem; }
     </style>
 </head>
 <body>
@@ -198,7 +194,7 @@
                     </div>
 
                     <div class="table-responsive">
-                        <table class="table table-sm table-bordered m-0" style="min-width:1980px;" id="mainTable">
+                        <table class="table table-sm table-bordered m-0" style="min-width:1950px;" id="mainTable">
                             <thead><tr class="table-light text-center align-middle"><th>STT</th><th class="table-success">Chọn TT</th><th>Nghiệp vụ</th><th>Tên khách / SĐT</th><th>Biển số / Khung</th><th>Giá trị xe</th><th>Phí BH</th><th style="width: 4%">% HH</th><th>Tiền HH</th><th class="text-success">Tiền Thu</th><th>Từ ngày</th><th>Đến ngày</th><th class="table-info">Tên Sale</th><th class="table-info">TT của Sale</th><th class="table-info">Ngày Sale TT</th><th>Cán bộ</th><th>TT Cho Cán bộ</th><th>Ngày TT CB</th><th style="width:10%">Ghi chú</th><th>Xóa</th></tr></thead>
                             <tbody id="allT"></tbody>
                         </table>
@@ -213,6 +209,7 @@
                             <div class="col-md-2"><select id="searchRenTimeType" class="form-select form-select-sm border-danger fw-bold" onchange="changeRenTimeType()"><option value="date">Lọc theo Ngày</option><option value="month">Lọc theo Tháng</option><option value="number">Lọc theo Năm</option></select></div>
                             <div class="col-md-3 d-flex align-items-center"><label class="me-2 text-danger fw-bold small">Từ:</label><input type="date" id="searchRenDateFrom" class="form-control form-control-sm border-danger" onchange="filterRenData()" title="Lọc theo Ngày tới hạn của Năm nay"></div>
                             <div class="col-md-3 d-flex align-items-center"><label class="me-2 text-danger fw-bold small">Đến:</label><input type="date" id="searchRenDateTo" class="form-control form-control-sm border-danger" onchange="filterRenData()" title="Lọc theo Ngày tới hạn của Năm nay"></div>
+
                             <div class="col-md-12 d-flex gap-2 mt-2 flex-wrap">
                                 <span class="fw-bold text-secondary d-flex align-items-center small">Lọc Nhanh:</span>
                                 <button type="button" class="btn btn-sm btn-outline-secondary fw-bold active-btn" onclick="quickRenFilter('all', this)">Tất cả</button>
@@ -248,25 +245,19 @@
                         </div>
 
                         <div class="row g-3 mb-4">
-                            <div class="col-md-3">
+                            <div class="col-md-4">
                                 <div class="dashboard-card bg-primary text-white" style="border-radius:12px; padding:20px;">
                                     <div><small>Tổng Hợp Đồng</small><h2 class="mb-0 fw-bold" id="cartTotalRows">0</h2></div>
                                     <div class="fs-1 opacity-50">📑</div>
                                 </div>
                             </div>
-                            <div class="col-md-3">
+                            <div class="col-md-4">
                                 <div class="dashboard-card bg-danger text-white" style="border-radius:12px; padding:20px;">
                                     <div><small>Tổng Phí BH (Đang hiển thị)</small><h2 class="mb-0 fw-bold" id="cartTotalPhi">0 ₫</h2></div>
                                     <div class="fs-1 opacity-50">💰</div>
                                 </div>
                             </div>
-                            <div class="col-md-3">
-                                <div class="dashboard-card bg-warning text-dark" style="border-radius:12px; padding:20px;">
-                                    <div><small>Tổng Hoa Hồng</small><h2 class="mb-0 fw-bold" id="cartTotalHoaHong">0 ₫</h2></div>
-                                    <div class="fs-1 opacity-50">🎁</div>
-                                </div>
-                            </div>
-                            <div class="col-md-3">
+                            <div class="col-md-4">
                                 <div class="dashboard-card bg-success text-white" style="border-radius:12px; padding:20px;">
                                     <div><small>Tổng Tiền Thu Thực Tế</small><h2 class="mb-0 fw-bold" id="cartTotalThu">0 ₫</h2></div>
                                     <div class="fs-1 opacity-50">💵</div>
@@ -313,7 +304,7 @@
 <script>
     const STORAGE_KEY = 'PTI_QLKH_V33_4_46_DB';
     const CART_KEY = 'PTI_QLKH_V33_4_46_CART';
-    const WEB_APP_URL = 'https://script.google.com/macros/s/AKfycbwrnUSiDX-YrAeN3SqVsVYfDhZ2cIBwusRMQh8kirtrUZPM-QhMvLD-dS5fVNmzBAGz/exec'; // Dán link /exec của Web App Google Apps Script vào đây
+    const WEB_APP_URL = ''; // Dán link /exec của Web App Google Apps Script vào đây
 
     let db = [];
     let activeQuickRenType = 'all';
@@ -335,23 +326,138 @@
         return String(str ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
     }
 
+    function applyStickyColumns() {}
+
     function checkPass() {
         if (document.getElementById('passInput').value.trim().toLowerCase() === 'tuanpm') {
             document.getElementById('loginOverlay').style.display = 'none';
             document.getElementById('mainContent').style.display = 'block';
             initAppData();
-            setTimeout(applyStickyColumns, 200);
+            setTimeout(applyStickyColumns, 300);
         } else {
             document.getElementById('passError').style.display = 'block';
         }
+    }
+
+    function cleanStr(str) {
+        if (str === null || str === undefined) return '';
+        return String(str).replace(/^'/, '');
+    }
+
+    function formatCur(i) { let v = i.value.replace(/\D/g, ''); i.value = v ? Number(v).toLocaleString() : ''; }
+
+    function formatDateDisplay(d) {
+        if (!d) return '';
+        let p = String(d).split('-');
+        if (p.length === 3) return `${p[2]}/${p[1]}/${p[0]}`;
+        return d;
+    }
+
+    function normalizeRecord(item, idx = 0) {
+        const phi = Number(String((item && item.phiBaoHiem) || 0).replace(/\D/g, '')) || 0;
+        const tyLe = Number((item && item.tyLeHoaHong) || 0) || 0;
+        const tienHH = (item && item.tienhoahong !== undefined && item.tienhoahong !== '')
+            ? Number(item.tienhoahong) || 0
+            : Math.round((phi / 1.1) * (tyLe / 100));
+        const tienThu = (item && item.tienthu !== undefined && item.tienthu !== '')
+            ? Number(item.tienthu) || 0
+            : Math.round(phi - tienHH);
+        return {
+            id: (item && item.id !== undefined && item.id !== '') ? item.id : (Date.now() + idx),
+            nghiepVu: cleanStr((item && item.nghiepVu) || 'Vật chất'),
+            ngayCapNhat: cleanStr((item && item.ngayCapNhat) || ''),
+            tenKhach: cleanStr((item && item.tenKhach) || ''),
+            diaChi: cleanStr((item && item.diaChi) || ''),
+            bienSo: cleanStr((item && item.bienSo) || ''),
+            soKhung: (item && item.soKhung) || '',
+            soDienThoai: (item && item.soDienThoai) || '',
+            giaTriXe: String((item && item.giaTriXe) || '').replace(/\D/g, ''),
+            phiBaoHiem: String(phi),
+            tyLeHoaHong: tyLe,
+            tienhoahong: tienHH,
+            tienthu: tienThu,
+            hieuLucTu: cleanStr((item && item.hieuLucTu) || ''),
+            hieuLucDen: cleanStr((item && item.hieuLucDen) || ''),
+            tenSale: cleanStr((item && item.tenSale) || ''),
+            thanhToanSale: (item && item.thanhToanSale) === 'Đã TT' ? 'Đã TT' : 'Chưa TT',
+            ngaySaleTT: cleanStr((item && item.ngaySaleTT) || ''),
+            canBo: cleanStr((item && item.canBo) || ''),
+            thanhToan: (item && item.thanhToan) === 'Đã TT' ? 'Đã TT' : 'Chưa TT',
+            ngayThanhToan: cleanStr((item && item.ngayThanhToan) || ''),
+            ghiChu: cleanStr((item && item.ghiChu) || '')
+        };
+    }
+
+    function saveLocal() {
+        try { localStorage.setItem(STORAGE_KEY, JSON.stringify(db)); } catch (e) {}
+    }
+
+    function saveCartLocal() {
+        try { localStorage.setItem(CART_KEY, JSON.stringify(paymentCart)); } catch (e) {}
+    }
+
+    function restoreCartLocal() {
+        try {
+            const raw = JSON.parse(localStorage.getItem(CART_KEY) || '[]');
+            const validIds = new Set(db.map(c => String(c.id)));
+            paymentCart = Array.isArray(raw) ? raw.map(String).filter(id => validIds.has(id)) : [];
+        } catch (e) { paymentCart = []; }
+    }
+
+    function syncAllToCloud() {
+        saveLocal();
+        if (hasValidWebAppUrl()) {
+            setSyncBadge('Đang lưu...', 'bg-warning text-dark');
+            fetch(WEB_APP_URL, {
+                method: 'POST',
+                redirect: 'follow',
+                headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+                body: JSON.stringify({ action: 'saveAll', customers: db })
+            })
+            .then(async res => {
+                const txt = await res.text();
+                if (!res.ok) throw new Error('HTTP ' + res.status);
+                return txt;
+            })
+            .then(() => setSyncBadge('Đã nối Google Sheet', 'bg-success'))
+            .catch(err => {
+                console.warn('Lỗi lưu Web App:', err);
+                setSyncBadge('Local (Chờ đồng bộ)', 'bg-danger');
+            });
+        } else if (typeof google !== 'undefined' && google.script && google.script.run) {
+            google.script.run.saveCustomers(db);
+        }
+    }
+
+    function reloadFromCloud(silent = false) {
+        if (!hasValidWebAppUrl()) return;
+        setSyncBadge('Đang đồng bộ...', 'bg-warning text-dark');
+        const url = WEB_APP_URL + (WEB_APP_URL.includes('?') ? '&' : '?') + '_t=' + Date.now();
+        fetch(url, { method: 'GET', redirect: 'follow' })
+            .then(async res => {
+                const txt = await res.text();
+                if (!res.ok) throw new Error('HTTP ' + res.status);
+                try { return JSON.parse(txt); } catch (e) { throw new Error('Phản hồi không phải JSON'); }
+            })
+            .then(data => {
+                const list = Array.isArray(data) ? data : (Array.isArray(data && data.data) ? data.data : []);
+                db = list.map(normalizeRecord);
+                saveLocal();
+                restoreCartLocal();
+                render();
+                setSyncBadge('Đã nối Google Sheet', 'bg-success');
+            })
+            .catch(err => {
+                console.warn('Lỗi tải Web App:', err);
+                setSyncBadge('Local (Lỗi kết nối)', 'bg-danger');
+                if (!silent) alert('Không tải được từ Web App: ' + err.message);
+            });
     }
 
     function initAppData() {
         const todayStr = new Date().toISOString().split('T')[0];
         if (!document.getElementById('ngayCapNhat').value) document.getElementById('ngayCapNhat').value = todayStr;
         if (!document.getElementById('hieuLucTu').value) document.getElementById('hieuLucTu').value = todayStr;
-        if (!document.getElementById('cartSaleDate').value) document.getElementById('cartSaleDate').value = todayStr;
-        if (!document.getElementById('cartCbDate').value) document.getElementById('cartCbDate').value = todayStr;
 
         if (typeof google !== 'undefined' && google.script && google.script.run) {
             google.script.run.withSuccessHandler(d => {
@@ -365,159 +471,12 @@
             try {
                 const raw = localStorage.getItem(STORAGE_KEY);
                 db = raw ? JSON.parse(raw).map(normalizeRecord) : [];
-            } catch (e) {
-                db = [];
-            }
+            } catch (e) { db = []; }
             restoreCartLocal();
             setSyncBadge('Chế độ: Local', 'bg-secondary');
             render();
             reloadFromCloud(true);
         }
-    }
-
-    function reloadFromCloud(silent = false) {
-        if (!hasValidWebAppUrl()) return;
-        setSyncBadge('Đang đồng bộ...', 'bg-warning text-dark');
-        const url = WEB_APP_URL + (WEB_APP_URL.includes('?') ? '&' : '?') + '_t=' + Date.now();
-        fetch(url, { method: 'GET', redirect: 'follow' })
-            .then(async res => {
-                const text = await res.text();
-                if (!res.ok) throw new Error('HTTP ' + res.status);
-                try { return JSON.parse(text); } catch (e) { throw new Error('Phản hồi không phải JSON'); }
-            })
-            .then(data => {
-                const list = Array.isArray(data) ? data : (Array.isArray(data && data.data) ? data.data : []);
-                db = list.map(normalizeRecord);
-                saveLocal();
-                restoreCartLocal();
-                render();
-                setSyncBadge('Đã nối Google Sheet', 'bg-success');
-            })
-            .catch(err => {
-                console.warn('Lỗi đồng bộ Web App:', err);
-                setSyncBadge('Local (Lỗi kết nối)', 'bg-danger');
-                if (!silent) alert('Không tải được từ Web App: ' + err.message);
-            });
-    }
-
-    function normalizeRecord(item, idx = 0) {
-        const phi = Number(String((item && item.phiBaoHiem) || 0).replace(/\D/g, '')) || 0;
-        const tyLe = Number((item && item.tyLeHoaHong) || 0) || 0;
-        const tienHH = Math.round(phi * tyLe / 100);
-        const tienThu = phi - tienHH;
-        return {
-            id: String((item && item.id) || ('HD_' + Date.now() + '_' + idx + '_' + Math.random().toString(36).slice(2, 6))),
-            _rowIndex: item && item._rowIndex ? Number(item._rowIndex) : undefined,
-            ngayCapNhat: cleanStr(item && item.ngayCapNhat || ''),
-            nghiepVu: cleanStr(item && item.nghiepVu || 'Vật chất'),
-            tenKhach: cleanStr(item && item.tenKhach || ''),
-            diaChi: cleanStr(item && item.diaChi || ''),
-            soDienThoai: cleanStr(item && item.soDienThoai || ''),
-            bienSo: cleanStr(item && item.bienSo || '').toUpperCase(),
-            soKhung: cleanStr(item && item.soKhung || '').toUpperCase(),
-            giaTriXe: Number(String((item && item.giaTriXe) || 0).replace(/\D/g, '')) || 0,
-            phiBaoHiem: phi,
-            hieuLucTu: cleanStr(item && item.hieuLucTu || ''),
-            hieuLucDen: cleanStr(item && item.hieuLucDen || ''),
-            canBo: cleanStr(item && item.canBo || ''),
-            tenSale: cleanStr(item && item.tenSale || ''),
-            thanhToanSale: (item && item.thanhToanSale) === 'Đã TT' ? 'Đã TT' : 'Chưa TT',
-            ngaySaleTT: cleanStr(item && item.ngaySaleTT || ''),
-            thanhToan: (item && item.thanhToan) === 'Đã TT' ? 'Đã TT' : 'Chưa TT',
-            ngayThanhToan: cleanStr(item && item.ngayThanhToan || ''),
-            tyLeHoaHong: tyLe,
-            tienHoaHong: tienHH,
-            tienThu: tienThu,
-            ghiChu: cleanStr(item && item.ghiChu || '')
-        };
-    }
-
-    function saveLocal() {
-        try { localStorage.setItem(STORAGE_KEY, JSON.stringify(db)); } catch (e) {}
-    }
-
-    function saveCartLocal() {
-        try { localStorage.setItem(CART_KEY, JSON.stringify(paymentCart.map(x => String(x.id)))); } catch (e) {}
-    }
-
-    function restoreCartLocal() {
-        try {
-            const ids = JSON.parse(localStorage.getItem(CART_KEY) || '[]');
-            if (!Array.isArray(ids)) return;
-            paymentCart = db.filter(r => ids.includes(String(r.id)) && !isAlreadyPaidForMode(r, currentPaymentMode));
-        } catch (e) { paymentCart = []; }
-    }
-
-    function syncRecordToCloud(record, action = 'save') {
-        saveLocal();
-        if (hasValidWebAppUrl()) {
-            fetch(WEB_APP_URL, {
-                method: 'POST',
-                redirect: 'follow',
-                headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-                body: JSON.stringify({ action: action, record: record })
-            })
-            .then(async res => {
-                const txt = await res.text();
-                if (!res.ok) throw new Error('HTTP ' + res.status);
-                return txt;
-            })
-            .then(() => setSyncBadge('Đã nối Google Sheet', 'bg-success'))
-            .catch(err => {
-                console.error('Lỗi gửi dữ liệu lên Web App:', err);
-                setSyncBadge('Chờ đồng bộ lại', 'bg-warning text-dark');
-            });
-        } else if (typeof google !== 'undefined' && google.script && google.script.run) {
-            if (action === 'delete') {
-                google.script.run.deleteCustomer(record.id);
-            } else {
-                google.script.run.saveCustomer(record);
-            }
-        }
-    }
-
-    function cleanStr(str) {
-        if (str === null || str === undefined) return '';
-        return String(str).replace(/^'/, '').trim();
-    }
-
-    function formatCur(i) {
-        let v = i.value.replace(/\D/g, '');
-        i.value = v ? Number(v).toLocaleString() : '';
-    }
-
-    function formatMoney(n) {
-        return (Number(n) || 0).toLocaleString('vi-VN') + ' ₫';
-    }
-
-    function formatDateDisplay(d) {
-        if (!d) return '';
-        let p = String(d).split('-');
-        if (p.length === 3) return `${p[2]}/${p[1]}/${p[0]}`;
-        return d;
-    }
-
-    function toInputDateValue(d) {
-        if (!d) return '';
-        const s = String(d).trim();
-        if (/^\d{4}-\d{2}-\d{2}$/.test(s)) return s;
-        const m = s.match(/^(\d{2})\/(\d{2})\/(\d{4})$/);
-        return m ? `${m[3]}-${m[2]}-${m[1]}` : '';
-    }
-
-    function parseVnDateToIso(vnDate) {
-        if (!vnDate) return '';
-        const p = vnDate.split('/');
-        if (p.length !== 3) return '';
-        return `${p[2]}-${p[1].padStart(2, '0')}-${p[0].padStart(2, '0')}`;
-    }
-
-    function isAlreadyPaidForMode(item, mode = currentPaymentMode) {
-        return mode === 'sale' ? item.thanhToanSale === 'Đã TT' : item.thanhToan === 'Đã TT';
-    }
-
-    function isInCart(id) {
-        return paymentCart.some(x => String(x.id) === String(id));
     }
 
     function switchPaymentMode(mode) {
@@ -529,114 +488,8 @@
             document.getElementById('boxActionSale').style.display = 'none';
             document.getElementById('boxActionCb').style.display = 'block';
         }
-        paymentCart = paymentCart.filter(item => !isAlreadyPaidForMode(item, mode));
-        saveCartLocal();
-        renderMainTable(getFilteredMainData());
         renderCart();
     }
-
-    function togglePaymentSelection(id, checked) {
-        const record = db.find(x => String(x.id) === String(id));
-        if (!record) return;
-
-        if (isAlreadyPaidForMode(record, currentPaymentMode)) {
-            alert(`⛔ Hợp đồng của khách "${record.tenKhach}" (${record.bienSo || 'Không BKS'}) đã thanh toán cho ${currentPaymentMode === 'sale' ? 'Sale' : 'Cán bộ'}, không thể chọn lại!`);
-            renderMainTable(getFilteredMainData());
-            return;
-        }
-
-        if (checked) {
-            if (isInCart(id)) {
-                alert(`⚠️ Hợp đồng của "${record.tenKhach}" đã có trong danh sách chờ thanh toán!`);
-                return;
-            }
-            paymentCart.push(record);
-        } else {
-            paymentCart = paymentCart.filter(x => String(x.id) !== String(id));
-        }
-        saveCartLocal();
-        renderCart();
-    }
-
-    function removeFromCart(id) {
-        paymentCart = paymentCart.filter(x => String(x.id) !== String(id));
-        saveCartLocal();
-        renderMainTable(getFilteredMainData());
-        renderCart();
-    }
-
-    function processCartPayment(mode) {
-        if (!paymentCart.length) {
-            alert("Chưa có hợp đồng nào trong bảng kê chờ thanh toán!");
-            return;
-        }
-        const dateInputId = mode === 'sale' ? 'cartSaleDate' : 'cartCbDate';
-        const chosenDate = document.getElementById(dateInputId).value || new Date().toISOString().split('T')[0];
-
-        let updatedCount = 0;
-        paymentCart.forEach(cartItem => {
-            const idx = db.findIndex(x => String(x.id) === String(cartItem.id));
-            if (idx !== -1) {
-                if (mode === 'sale') {
-                    if (db[idx].thanhToanSale !== 'Đã TT') {
-                        db[idx].thanhToanSale = 'Đã TT';
-                        db[idx].ngaySaleTT = chosenDate;
-                        updatedCount++;
-                        syncRecordToCloud(db[idx], 'save');
-                    }
-                } else {
-                    if (db[idx].thanhToan !== 'Đã TT') {
-                        db[idx].thanhToan = 'Đã TT';
-                        db[idx].ngayThanhToan = chosenDate;
-                        updatedCount++;
-                        syncRecordToCloud(db[idx], 'save');
-                    }
-                }
-            }
-        });
-
-        paymentCart = [];
-        saveCartLocal();
-        alert(`✅ Đã xác nhận thanh toán thành công cho ${updatedCount} hợp đồng (Ngày TT: ${formatDateDisplay(chosenDate)}). Các hợp đồng này đã được khóa chọn trùng.`);
-        render();
-    }
-
-    document.getElementById('customerForm').addEventListener('submit', function (e) {
-        e.preventDefault();
-        const rawRec = {
-            ngayCapNhat: document.getElementById('ngayCapNhat').value,
-            nghiepVu: document.getElementById('nghiepVu').value,
-            tenKhach: document.getElementById('tenKhach').value,
-            diaChi: document.getElementById('diaChi').value,
-            soDienThoai: document.getElementById('soDienThoai').value,
-            bienSo: document.getElementById('bienSo').value,
-            soKhung: document.getElementById('soKhung').value,
-            giaTriXe: document.getElementById('giaTriXe').value,
-            phiBaoHiem: document.getElementById('phiBaoHiem').value,
-            hieuLucTu: document.getElementById('hieuLucTu').value,
-            hieuLucDen: document.getElementById('hieuLucDen').value,
-            canBo: document.getElementById('canBo').value,
-            tenSale: document.getElementById('tenSale').value,
-            thanhToanSale: document.getElementById('thanhToanSale').value,
-            ngaySaleTT: document.getElementById('ngaySaleTT').value,
-            thanhToan: document.getElementById('thanhToan').value,
-            ngayThanhToan: document.getElementById('ngayThanhToan').value,
-            tyLeHoaHong: document.getElementById('tyLeHoaHong').value,
-            ghiChu: document.getElementById('ghiChu').value
-        };
-
-        const record = normalizeRecord(rawRec, db.length);
-        db.unshift(record);
-        syncRecordToCloud(record, 'save');
-        render();
-
-        this.reset();
-        const todayStr = new Date().toISOString().split('T')[0];
-        document.getElementById('ngayCapNhat').value = todayStr;
-        document.getElementById('hieuLucTu').value = todayStr;
-        document.getElementById('thanhToanSale').value = 'Chưa TT';
-        document.getElementById('thanhToan').value = 'Chưa TT';
-    });
 
     async function extractData(type) {
         const f = document.getElementById('gcnFile').files[0];
@@ -697,340 +550,536 @@
                 let phMatch = noSpace.match(/Phíbảohiểmphảinộp\(cóVAT\):(\d[\d,\.]*)/i);
                 document.getElementById('phiBaoHiem').value = phMatch ? Number(phMatch[1].replace(/\D/g, '')).toLocaleString() : "";
             }
-
             document.getElementById('ngayCapNhat').value = new Date().toISOString().split('T')[0];
+            let hTu = "", hDen = "";
             let noSpaceDate = flatTxt.replace(/\s+/g, '');
             let dateMatch = noSpaceDate.match(/Từ.*?(\d{2}\/\d{2}\/\d{4}).*?đến.*?(\d{2}\/\d{2}\/\d{4})/i);
             if (dateMatch) {
-                document.getElementById('hieuLucTu').value = parseVnDateToIso(dateMatch[1]);
-                document.getElementById('hieuLucDen').value = parseVnDateToIso(dateMatch[2]);
+                let d1 = dateMatch[1].split('/'); let d2 = dateMatch[2].split('/');
+                hTu = `${d1[2]}-${d1[1]}-${d1[0]}`; hDen = `${d2[2]}-${d2[1]}-${d2[0]}`;
             }
-            document.getElementById('status').innerText = "✅ Đọc PDF hoàn tất!";
-        } catch (err) {
-            document.getElementById('status').innerText = "❌ Lỗi đọc PDF: " + err.message;
-        }
+            document.getElementById('hieuLucTu').value = hTu; document.getElementById('hieuLucDen').value = hDen;
+            document.getElementById('status').innerText = "✅ Xong!";
+        } catch (e) { alert("Lỗi: " + e.message); }
     }
 
-    function getFilteredMainData() {
-        const q = document.getElementById('searchAll').value.trim().toLowerCase();
-        const nv = document.getElementById('filterNghiepVu').value;
-        const tuNgay = document.getElementById('filterDoanhThuTu').value;
-        const denNgay = document.getElementById('filterDoanhThuDen').value;
-        const saleName = document.getElementById('filterSaleName').value.trim().toLowerCase();
-        const saleTT = document.getElementById('filterSaleTT').value;
-        const saleDate = document.getElementById('filterSaleDate').value;
-        const cbName = document.getElementById('filterCanBoName').value.trim().toLowerCase();
-        const cbTT = document.getElementById('filterCanBoTT').value;
-        const cbDate = document.getElementById('filterCbDate').value;
+    document.getElementById('customerForm').onsubmit = function (e) {
+        e.preventDefault();
+        const btn = document.getElementById('btnSubmit');
 
-        return db.filter(r => {
-            if (nv && r.nghiepVu !== nv) return false;
-            if (tuNgay && (!r.hieuLucTu || r.hieuLucTu < tuNgay)) return false;
-            if (denNgay && (!r.hieuLucTu || r.hieuLucTu > denNgay)) return false;
-            if (saleName && !r.tenSale.toLowerCase().includes(saleName)) return false;
-            if (saleTT && r.thanhToanSale !== saleTT) return false;
-            if (saleDate && r.ngaySaleTT !== saleDate) return false;
-            if (cbName && !r.canBo.toLowerCase().includes(cbName)) return false;
-            if (cbTT && r.thanhToan !== cbTT) return false;
-            if (cbDate && r.ngayThanhToan !== cbDate) return false;
-            if (q) {
-                const hay = `${r.tenKhach} ${r.soDienThoai} ${r.bienSo} ${r.soKhung} ${r.tenSale} ${r.canBo} ${r.ghiChu}`.toLowerCase();
-                if (!hay.includes(q)) return false;
-            }
-            return true;
+        let newNghiepVu = document.getElementById('nghiepVu').value;
+        let newTenKhach = document.getElementById('tenKhach').value.trim();
+        let newBienSo = document.getElementById('bienSo').value.trim();
+        let newSoKhung = document.getElementById('soKhung').value.trim();
+        let newHieuLucTu = document.getElementById('hieuLucTu').value;
+
+        let saveSoKhung = newSoKhung;
+        if (/^0\d+$/.test(newSoKhung)) { saveSoKhung = "'" + newSoKhung; }
+
+        let newSDT = document.getElementById('soDienThoai').value.trim();
+        let saveSDT = newSDT;
+        if (/^0\d+$/.test(newSDT)) { saveSDT = "'" + newSDT; }
+
+        let matchingRecords = db.filter(c => {
+            let matchNghiepVu = c.nghiepVu === newNghiepVu;
+            let matchName = cleanStr(c.tenKhach).toLowerCase() === newTenKhach.toLowerCase();
+            let matchVehicle = false;
+            let dbBienSo = cleanStr(c.bienSo).toLowerCase();
+            let dbSoKhung = cleanStr(c.soKhung).toLowerCase();
+
+            if (newBienSo !== "" && dbBienSo === newBienSo.toLowerCase()) matchVehicle = true;
+            else if (newSoKhung !== "" && dbSoKhung === newSoKhung.toLowerCase()) matchVehicle = true;
+            else if (newBienSo === "" && newSoKhung === "" && dbBienSo === "" && dbSoKhung === "") matchVehicle = true;
+            return matchNghiepVu && matchName && matchVehicle;
         });
+
+        let exactDuplicate = matchingRecords.find(c => c.hieuLucTu === newHieuLucTu);
+        let oldRecords = matchingRecords.filter(c => c.hieuLucTu !== newHieuLucTu);
+        let saveId = Date.now();
+
+        if (exactDuplicate) {
+            let dParts = newHieuLucTu.split('-');
+            let fDateStr = dParts.length === 3 ? `${dParts[2]}/${dParts[1]}/${dParts[0]}` : newHieuLucTu;
+            let confirmMsg = `⚠️ CẢNH BÁO TRÙNG ĐƠN CŨ!\n\nKhách hàng: ${newTenKhach}\nNghiệp vụ: ${newNghiepVu}\nBiển số/Khung: ${newBienSo || newSoKhung || 'Chưa cập nhật'}\nHiệu lực từ: ${fDateStr}\n\nĐơn này ĐÃ ĐƯỢC NHẬP trên hệ thống rồi. Bạn có CỐ TÌNH muốn nhập thêm một bản sao chép không?`;
+            if (!window.confirm(confirmMsg)) return;
+        } else if (oldRecords.length > 0) {
+            let confirmMsg = `♻️ PHÁT HIỆN TÁI TỤC THÀNH CÔNG!\n\nHệ thống nhận diện khách hàng ${newTenKhach} (Xe: ${newBienSo || newSoKhung}) đang được tái tục hợp đồng mới.\n\nBạn có muốn XÓA thông tin của năm cũ đi để dọn dẹp bảng tính gọn gàng không?\n\n- Bấm OK: Xóa đơn cũ, chỉ lưu đơn mới.\n- Bấm Cancel: Giữ lại cả lịch sử đơn cũ.`;
+            if (window.confirm(confirmMsg)) {
+                oldRecords.sort((a, b) => new Date(b.hieuLucTu) - new Date(a.hieuLucTu));
+                saveId = oldRecords[0].id;
+                let oldIds = oldRecords.map(o => o.id);
+                db = db.filter(c => !oldIds.includes(c.id));
+                paymentCart = paymentCart.filter(id => !oldIds.includes(Number(id)));
+                saveCartLocal();
+            }
+        }
+
+        btn.innerText = "⏳ ĐANG LƯU..."; btn.disabled = true;
+        let ttSale = document.getElementById('thanhToanSale').value;
+        let ngaySale = document.getElementById('ngaySaleTT').value || (ttSale === "Đã TT" ? document.getElementById('ngayCapNhat').value : "");
+        let ttCB = document.getElementById('thanhToan').value;
+        let ngayCB = document.getElementById('ngayThanhToan').value;
+        if (ttCB === "Đã TT" && !ngayCB) { ngayCB = document.getElementById('ngayCapNhat').value; }
+
+        let valPhi = Number(document.getElementById('phiBaoHiem').value.replace(/\D/g, '')) || 0;
+        let valTyLe = Number(document.getElementById('tyLeHoaHong').value) || 0;
+        let valTienHH = Math.round((valPhi / 1.1) * (valTyLe / 100));
+        let valTienThu = Math.round(valPhi - valTienHH);
+
+        const c = {
+            id: saveId, nghiepVu: newNghiepVu, ngayCapNhat: document.getElementById('ngayCapNhat').value,
+            tenKhach: newTenKhach, diaChi: document.getElementById('diaChi').value,
+            bienSo: newBienSo, soKhung: saveSoKhung,
+            soDienThoai: saveSDT, giaTriXe: document.getElementById('giaTriXe').value.replace(/\D/g, ''),
+            phiBaoHiem: document.getElementById('phiBaoHiem').value.replace(/\D/g, ''), tyLeHoaHong: valTyLe, tienhoahong: valTienHH, tienthu: valTienThu,
+            hieuLucTu: newHieuLucTu, hieuLucDen: document.getElementById('hieuLucDen').value,
+            tenSale: document.getElementById('tenSale').value, thanhToanSale: ttSale, ngaySaleTT: ngaySale,
+            canBo: document.getElementById('canBo').value, thanhToan: ttCB, ngayThanhToan: ngayCB, ghiChu: document.getElementById('ghiChu').value
+        };
+        db.unshift(c);
+        render(); renderCart();
+        syncAllToCloud();
+        btn.innerText = "LƯU THÀNH CÔNG!"; btn.disabled = false;
+        document.getElementById('customerForm').reset();
+        const todayStr = new Date().toISOString().split('T')[0];
+        document.getElementById('ngayCapNhat').value = todayStr;
+        document.getElementById('hieuLucTu').value = todayStr;
+    };
+
+    function verifySecurity() {
+        let pass = window.prompt("🔒 BẢO MẬT: Vui lòng nhập mật khẩu quản trị để thực hiện thay đổi này:", "");
+        if (pass === "tuanpm") return true;
+        if (pass !== null) alert("❌ Bạn đã nhập sai mật khẩu. Thao tác bị hủy!");
+        return false;
     }
 
-    function filterData() {
-        const list = getFilteredMainData();
-        renderMainTable(list);
-        updateDashboard(list);
-    }
-
-    function updateDashboard(list) {
-        const totalPhi = list.reduce((s, r) => s + (Number(r.phiBaoHiem) || 0), 0);
-        const totalThu = list.reduce((s, r) => s + (Number(r.tienThu) || 0), 0);
-        document.getElementById('statTotalRows').innerText = list.length;
-        document.getElementById('statTotalPhi').innerText = formatMoney(totalPhi);
-        document.getElementById('statTotalThu').innerText = formatMoney(totalThu);
-    }
-
-    function updateInlineField(id, field, value) {
-        const idx = db.findIndex(x => String(x.id) === String(id));
-        if (idx === -1) return;
-        db[idx][field] = value;
+    function updateField(id, field, val) {
+        let c = db.find(x => String(x.id) === String(id)); if (!c) return;
+        let requiresPass = true;
         if (field === 'tyLeHoaHong') {
-            const pct = Number(value) || 0;
-            db[idx].tyLeHoaHong = pct;
-            db[idx].tienHoaHong = Math.round((db[idx].phiBaoHiem || 0) * pct / 100);
-            db[idx].tienThu = (db[idx].phiBaoHiem || 0) - db[idx].tienHoaHong;
+            requiresPass = false;
+        } else if (field === 'thanhToan' || field === 'thanhToanSale') {
+            let oldVal = c[field] || "Chưa TT";
+            if (oldVal === "Đã thanh toán") oldVal = "Đã TT";
+            if (oldVal === "Chưa thanh toán" || oldVal === "Chưa") oldVal = "Chưa TT";
+            requiresPass = (oldVal !== val);
         }
-        if ((field === 'thanhToanSale' && value === 'Đã TT') || (field === 'thanhToan' && value === 'Đã TT')) {
-            paymentCart = paymentCart.filter(c => String(c.id) !== String(id));
+        if (requiresPass && !verifySecurity()) {
+            render(); filterData(); filterRenData(); return;
+        }
+        c[field] = val;
+        if (field === 'tyLeHoaHong') {
+            let phi = Number(c.phiBaoHiem) || 0;
+            c.tienhoahong = Math.round((phi / 1.1) * (Number(val) / 100));
+            c.tienthu = Math.round(phi - c.tienhoahong);
+        }
+        if (field === 'thanhToan' && val === 'Đã TT' && !c.ngayThanhToan) c.ngayThanhToan = new Date().toISOString().split('T')[0];
+        if (field === 'thanhToanSale' && val === 'Đã TT' && !c.ngaySaleTT) c.ngaySaleTT = new Date().toISOString().split('T')[0];
+        render(); filterData(); filterRenData(); renderCart();
+        syncAllToCloud();
+    }
+
+    function del(id) {
+        if (!verifySecurity()) return;
+        if (confirm("Xác nhận XÓA vĩnh viễn khách hàng này khỏi hệ thống?")) {
+            db = db.filter(x => String(x.id) !== String(id));
+            paymentCart = paymentCart.filter(cartId => cartId !== String(id));
             saveCartLocal();
+            render(); filterData(); filterRenData(); renderCart();
+            syncAllToCloud();
         }
-        syncRecordToCloud(db[idx], 'save');
-        render();
     }
 
-    function deleteRecord(id) {
-        if (!confirm("Bạn có chắc muốn xóa hợp đồng này?")) return;
-        const target = db.find(x => String(x.id) === String(id));
-        db = db.filter(x => String(x.id) !== String(id));
-        paymentCart = paymentCart.filter(x => String(x.id) !== String(id));
-        saveCartLocal();
-        if (target) syncRecordToCloud(target, 'delete');
-        render();
-    }
-
-    function renderMainTable(list) {
-        const tbody = document.getElementById('allT');
-        if (!list.length) {
-            tbody.innerHTML = `<tr><td colspan="20" class="text-center text-muted py-4">Không có dữ liệu phù hợp</td></tr>`;
-            return;
-        }
-
-        tbody.innerHTML = list.map((r, i) => {
-            const paidForCurrentMode = isAlreadyPaidForMode(r, currentPaymentMode);
-            const checkedInCart = isInCart(r.id);
-            const isUnpaid = (r.thanhToanSale !== 'Đã TT') || (r.thanhToan !== 'Đã TT');
-            const rowClass = isUnpaid ? 'bg-unpaid' : (paidForCurrentMode ? 'row-paid-locked' : '');
-            const modeLabel = currentPaymentMode === 'sale' ? 'Sale đã TT' : 'CB đã TT';
-            const safeId = escapeHtml(r.id);
-
-            const checkboxHtml = paidForCurrentMode
-                ? `<input type="checkbox" class="chk-large" disabled title="Đã thanh toán (${escapeHtml(modeLabel)}) - Không thể chọn trùng"><div class="text-success fw-bold" style="font-size:0.68rem;">Đã TT</div>`
-                : `<input type="checkbox" class="chk-large" ${checkedInCart ? 'checked' : ''} onchange="togglePaymentSelection('${safeId}', this.checked)" title="Chọn đưa vào bảng kê thanh toán">`;
-
-            return `<tr class="${rowClass} align-middle">
-                <td class="text-center fw-bold">${i + 1}</td>
-                <td class="text-center">${checkboxHtml}</td>
-                <td class="text-center"><span class="badge ${r.nghiepVu === 'Vật chất' ? 'bg-primary' : 'bg-secondary'}">${escapeHtml(r.nghiepVu)}</span></td>
-                <td><div class="fw-bold">${escapeHtml(r.tenKhach)}</div><small class="text-muted">${escapeHtml(r.soDienThoai)}</small></td>
-                <td><div class="fw-bold text-primary">${escapeHtml(r.bienSo)}</div><small class="text-muted">${escapeHtml(r.soKhung)}</small></td>
-                <td class="text-end">${formatMoney(r.giaTriXe)}</td>
-                <td class="text-end fw-bold">${formatMoney(r.phiBaoHiem)}</td>
-                <td class="text-center"><input type="number" step="0.1" class="form-control form-control-sm text-center" value="${r.tyLeHoaHong}" onchange="updateInlineField('${safeId}', 'tyLeHoaHong', this.value)"></td>
-                <td class="text-end text-danger fw-bold">${formatMoney(r.tienHoaHong)}</td>
-                <td class="text-end text-success fw-bold">${formatMoney(r.tienThu)}</td>
-                <td class="text-center">${formatDateDisplay(r.hieuLucTu)}</td>
-                <td class="text-center">${formatDateDisplay(r.hieuLucDen)}</td>
-                <td>${escapeHtml(r.tenSale)}</td>
-                <td class="text-center">
-                    <select class="form-select form-select-sm form-select-inline ${r.thanhToanSale === 'Đã TT' ? 'text-success' : 'text-danger'}" onchange="updateInlineField('${safeId}', 'thanhToanSale', this.value)">
-                        <option value="Chưa TT" ${r.thanhToanSale === 'Chưa TT' ? 'selected' : ''}>Chưa TT</option>
-                        <option value="Đã TT" ${r.thanhToanSale === 'Đã TT' ? 'selected' : ''}>Đã TT</option>
-                    </select>
-                </td>
-                <td class="text-center"><input type="date" class="form-control form-control-sm inline-date mx-auto" value="${toInputDateValue(r.ngaySaleTT)}" onchange="updateInlineField('${safeId}', 'ngaySaleTT', this.value)"></td>
-                <td>${escapeHtml(r.canBo)}</td>
-                <td class="text-center">
-                    <select class="form-select form-select-sm form-select-inline ${r.thanhToan === 'Đã TT' ? 'text-success' : 'text-danger'}" onchange="updateInlineField('${safeId}', 'thanhToan', this.value)">
-                        <option value="Chưa TT" ${r.thanhToan === 'Chưa TT' ? 'selected' : ''}>Chưa TT</option>
-                        <option value="Đã TT" ${r.thanhToan === 'Đã TT' ? 'selected' : ''}>Đã TT</option>
-                    </select>
-                </td>
-                <td class="text-center"><input type="date" class="form-control form-control-sm inline-date mx-auto" value="${toInputDateValue(r.ngayThanhToan)}" onchange="updateInlineField('${safeId}', 'ngayThanhToan', this.value)"></td>
-                <td><input type="text" class="input-ghi-chu" value="${escapeHtml(r.ghiChu)}" onchange="updateInlineField('${safeId}', 'ghiChu', this.value)"></td>
-                <td class="text-center"><button type="button" class="btn btn-sm btn-outline-danger py-0 px-2" onclick="deleteRecord('${safeId}')">🗑</button></td>
-            </tr>`;
-        }).join('');
-    }
-
-    function changeRenTimeType() {
-        filterRenData();
-    }
-
-    function quickRenFilter(type, btn) {
-        activeQuickRenType = type;
-        document.querySelectorAll('#renewal-pane button.btn-sm').forEach(b => b.classList.remove('active'));
-        if (btn) btn.classList.add('active');
-        filterRenData();
-    }
-
-    function getRenewalStatus(r) {
-        if (!r.hieuLucDen) return { key: 'unknown', label: 'Chưa có hạn', badge: 'bg-secondary' };
-        const now = new Date();
-        const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
-        const exp = new Date(toInputDateValue(r.hieuLucDen) + 'T00:00:00');
-        if (isNaN(exp.getTime())) return { key: 'unknown', label: 'Chưa có hạn', badge: 'bg-secondary' };
-
-        const diffDays = Math.round((exp - today) / (1000 * 60 * 60 * 24));
-        const isAnniversary = exp.getMonth() === today.getMonth() && exp.getDate() === today.getDate() && exp.getFullYear() < today.getFullYear();
-
-        if (isAnniversary) return { key: 'ky_niem', label: '🎂 Kỷ niệm tới chu kỳ', badge: 'bg-primary' };
-        if (diffDays >= 0 && diffDays <= 30) return { key: 'sap_het', label: `⏳ Còn ${diffDays} ngày`, badge: 'bg-warning text-dark' };
-        if (diffDays < 0 && diffDays >= -30) return { key: 'da_het', label: `🚨 Quá hạn ${Math.abs(diffDays)} ngày`, badge: 'bg-danger' };
-        if (diffDays < -30) return { key: 'da_het', label: `🚨 Đã hết hạn (${Math.abs(diffDays)}d)`, badge: 'bg-dark' };
-        return { key: 'con_han', label: `Còn ${diffDays} ngày`, badge: 'bg-success' };
-    }
-
-    function filterRenData() {
-        const q = document.getElementById('searchRenText').value.trim().toLowerCase();
-        const fromD = document.getElementById('searchRenDateFrom').value;
-        const toD = document.getElementById('searchRenDateTo').value;
-
-        const rows = db.filter(r => {
-            const st = getRenewalStatus(r);
-            if (activeQuickRenType === 'sap_het' && st.key !== 'sap_het') return false;
-            if (activeQuickRenType === 'da_het' && st.key !== 'da_het') return false;
-            if (activeQuickRenType === 'ky_niem' && st.key !== 'ky_niem') return false;
-
-            if (fromD && (!r.hieuLucDen || toInputDateValue(r.hieuLucDen) < fromD)) return false;
-            if (toD && (!r.hieuLucDen || toInputDateValue(r.hieuLucDen) > toD)) return false;
-            if (q) {
-                const hay = `${r.tenKhach} ${r.soDienThoai} ${r.bienSo} ${r.soKhung} ${r.tenSale} ${r.canBo}`.toLowerCase();
-                if (!hay.includes(q)) return false;
+    function toggleCart(id, isChecked, checkboxElement) {
+        if (isChecked) {
+            let c = db.find(x => String(x.id) === String(id));
+            if (c) {
+                let ttSale = c.thanhToanSale === "Đã thanh toán" || c.thanhToanSale === "Đã TT" ? "Đã TT" : "Chưa TT";
+                let ttCB = c.thanhToan === "Đã thanh toán" || c.thanhToan === "Đã TT" ? "Đã TT" : "Chưa TT";
+                if (ttSale === "Đã TT" && ttCB === "Đã TT") {
+                    alert("⚠️ Hợp đồng này đã được thanh toán đầy đủ cho cả Sale và Cán bộ!\nBạn không thể chọn thêm vào danh sách thanh toán.");
+                    if (checkboxElement) checkboxElement.checked = false;
+                    return;
+                }
             }
-            return true;
-        });
-
-        const tbody = document.getElementById('renT');
-        if (!rows.length) {
-            tbody.innerHTML = `<tr><td colspan="20" class="text-center text-muted py-4">Không tìm thấy hợp đồng tái tục phù hợp</td></tr>`;
-            return;
+            if (!paymentCart.includes(String(id))) paymentCart.push(String(id));
+        } else {
+            paymentCart = paymentCart.filter(cartId => cartId !== String(id));
         }
+        saveCartLocal();
+        renderCart();
+    }
 
-        tbody.innerHTML = rows.map((r, i) => {
-            const st = getRenewalStatus(r);
-            const safeId = escapeHtml(r.id);
-            return `<tr class="align-middle">
-                <td class="text-center fw-bold">${i + 1}</td>
-                <td class="text-center"><span class="badge ${r.nghiepVu === 'Vật chất' ? 'bg-primary' : 'bg-secondary'}">${escapeHtml(r.nghiepVu)}</span></td>
-                <td><div class="fw-bold">${escapeHtml(r.tenKhach)}</div><small class="text-muted">${escapeHtml(r.soDienThoai)}</small></td>
-                <td><div class="fw-bold text-primary">${escapeHtml(r.bienSo)}</div><small class="text-muted">${escapeHtml(r.soKhung)}</small></td>
-                <td class="text-end">${formatMoney(r.giaTriXe)}</td>
-                <td class="text-end fw-bold">${formatMoney(r.phiBaoHiem)}</td>
-                <td class="text-center">${r.tyLeHoaHong}%</td>
-                <td class="text-end text-danger fw-bold">${formatMoney(r.tienHoaHong)}</td>
-                <td class="text-end text-success fw-bold">${formatMoney(r.tienThu)}</td>
-                <td class="text-center">${formatDateDisplay(r.hieuLucTu)}</td>
-                <td class="text-center fw-bold text-danger">${formatDateDisplay(r.hieuLucDen)}</td>
-                <td>${escapeHtml(r.tenSale)}</td>
-                <td class="text-center">${escapeHtml(r.thanhToanSale)}</td>
-                <td class="text-center">${formatDateDisplay(r.ngaySaleTT)}</td>
-                <td>${escapeHtml(r.canBo)}</td>
-                <td class="text-center">${escapeHtml(r.thanhToan)}</td>
-                <td class="text-center">${formatDateDisplay(r.ngayThanhToan)}</td>
-                <td>${escapeHtml(r.ghiChu)}</td>
-                <td class="text-center"><span class="badge ${st.badge}">${escapeHtml(st.label)}</span></td>
-                <td class="text-center"><button type="button" class="btn btn-sm btn-outline-danger py-0 px-2" onclick="deleteRecord('${safeId}')">🗑</button></td>
-            </tr>`;
-        }).join('');
+    function removeCartItem(id) {
+        paymentCart = paymentCart.filter(cartId => cartId !== String(id));
+        saveCartLocal();
+        let chk = document.querySelector(`.cart-chk[data-id='${CSS.escape(String(id))}']`);
+        if (chk) chk.checked = false;
+        renderCart();
     }
 
     function renderCart() {
         document.getElementById('cartBadge').innerText = paymentCart.length;
-        document.getElementById('cartTotalRows').innerText = paymentCart.length;
-        const totalPhi = paymentCart.reduce((s, r) => s + (Number(r.phiBaoHiem) || 0), 0);
-        const totalHoaHong = paymentCart.reduce((s, r) => s + (Number(r.tienHoaHong) || 0), 0);
-        const totalThu = paymentCart.reduce((s, r) => s + (Number(r.tienThu) || 0), 0);
-        document.getElementById('cartTotalPhi').innerText = formatMoney(totalPhi);
-        document.getElementById('cartTotalHoaHong').innerText = formatMoney(totalHoaHong);
-        document.getElementById('cartTotalThu').innerText = formatMoney(totalThu);
+        const cartData = db.filter(c => paymentCart.includes(String(c.id)));
+        let tPhi = 0; let tThu = 0;
+        cartData.forEach(c => { tPhi += Number(c.phiBaoHiem || 0); tThu += Number(c.tienthu || 0); });
+        document.getElementById('cartTotalRows').innerText = cartData.length;
+        document.getElementById('cartTotalPhi').innerText = tPhi.toLocaleString() + ' ₫';
+        document.getElementById('cartTotalThu').innerText = tThu.toLocaleString() + ' ₫';
 
-        const targetPersonCol = currentPaymentMode === 'sale' ? 'Tên Sale' : 'Cán bộ quản lý';
-        const targetStatusCol = currentPaymentMode === 'sale' ? 'TT của Sale' : 'TT Cho Cán bộ';
+        let dynamicHeaders = currentPaymentMode === 'sale'
+            ? `<th class="table-info">Tên Sale</th><th class="table-info">TT của Sale</th><th class="table-info">Ngày Sale TT</th>`
+            : `<th class="table-secondary">Cán bộ</th><th class="table-secondary">TT Cho Cán bộ</th><th class="table-secondary">Ngày TT CB</th>`;
 
         document.getElementById('cartHead').innerHTML = `<tr class="table-success text-center align-middle">
-            <th>STT</th>
-            <th>Nghiệp vụ</th>
-            <th>Tên khách / SĐT</th>
-            <th>Biển số</th>
-            <th>Phí BH</th>
-            <th>% HH</th>
-            <th>Tiền HH</th>
-            <th>Tiền Thu</th>
-            <th>${targetPersonCol}</th>
-            <th>${targetStatusCol}</th>
-            <th>Loại bỏ</th>
+            <th>STT</th><th>Nghiệp vụ</th><th>Tên khách / SĐT</th><th>Biển số / Khung</th><th>Giá trị xe</th><th>Phí BH</th><th style="width: 4%">% HH</th><th>Tiền HH</th><th class="text-success">Tiền Thu</th><th>Từ ngày</th><th>Đến ngày</th>
+            ${dynamicHeaders}<th>Hành động</th>
         </tr>`;
 
-        const tbody = document.getElementById('cartT');
-        if (!paymentCart.length) {
-            tbody.innerHTML = `<tr><td colspan="11" class="text-center text-muted py-4">Chưa chọn hợp đồng nào ở tab "Danh Sách Tổng Hợp"</td></tr>`;
+        const cT = document.getElementById('cartT');
+        if (cartData.length === 0) {
+            cT.innerHTML = `<tr><td colspan="15" class="text-center text-muted p-4"><i>Chưa có hợp đồng nào được chọn. Hãy sang tab "Danh Sách Tổng Hợp" và tích chọn các đơn cần thanh toán.</i></td></tr>`;
             return;
         }
 
-        tbody.innerHTML = paymentCart.map((r, i) => {
-            const personVal = currentPaymentMode === 'sale' ? r.tenSale : r.canBo;
-            const statusVal = currentPaymentMode === 'sale' ? r.thanhToanSale : r.thanhToan;
-            const safeId = escapeHtml(r.id);
-            return `<tr class="align-middle">
-                <td class="text-center fw-bold">${i + 1}</td>
-                <td class="text-center">${escapeHtml(r.nghiepVu)}</td>
-                <td><div class="fw-bold">${escapeHtml(r.tenKhach)}</div><small class="text-muted">${escapeHtml(r.soDienThoai)}</small></td>
-                <td class="text-center fw-bold text-primary">${escapeHtml(r.bienSo)}</td>
-                <td class="text-end fw-bold">${formatMoney(r.phiBaoHiem)}</td>
-                <td class="text-center">${r.tyLeHoaHong}%</td>
-                <td class="text-end text-danger fw-bold">${formatMoney(r.tienHoaHong)}</td>
-                <td class="text-end text-success fw-bold">${formatMoney(r.tienThu)}</td>
-                <td>${personVal ? escapeHtml(personVal) : '<span class="text-muted">Chưa gán</span>'}</td>
-                <td class="text-center"><span class="badge bg-warning text-dark">${escapeHtml(statusVal)}</span></td>
-                <td class="text-center"><button type="button" class="btn btn-sm btn-outline-danger py-0 px-2" onclick="removeFromCart('${safeId}')">✖</button></td>
+        cT.innerHTML = '';
+        cartData.forEach((c, i) => {
+            let ttSale = c.thanhToanSale === "Đã TT" ? "Đã TT" : "Chưa TT";
+            let ttCB = c.thanhToan === "Đã TT" ? "Đã TT" : "Chưa TT";
+            let saleCls = ttSale === "Chưa TT" ? "bg-unpaid" : "";
+            let cbCls = ttCB === "Chưa TT" ? "bg-unpaid" : "";
+            let safeId = escapeHtml(c.id);
+            let dynamicColumns = currentPaymentMode === 'sale'
+                ? `<td class="${saleCls} text-primary fw-bold">${escapeHtml(c.tenSale)}</td><td class="${saleCls} fw-bold ${ttSale==='Đã TT'?'text-success':'text-danger'}">${ttSale}</td><td class="${saleCls}">${formatDateDisplay(c.ngaySaleTT)}</td>`
+                : `<td class="${cbCls} fw-bold">${escapeHtml(c.canBo)}</td><td class="${cbCls} fw-bold ${ttCB==='Đã TT'?'text-success':'text-danger'}">${ttCB}</td><td class="${cbCls}">${formatDateDisplay(c.ngayThanhToan)}</td>`;
+
+            cT.innerHTML += `<tr class="text-center align-middle">
+                <td class="${currentPaymentMode==='sale'?saleCls:cbCls}">${i+1}</td>
+                <td class="${currentPaymentMode==='sale'?saleCls:cbCls}">${escapeHtml(c.nghiepVu)}</td>
+                <td class="${currentPaymentMode==='sale'?saleCls:cbCls} text-start"><b>${escapeHtml(cleanStr(c.tenKhach))}</b><br><small>${escapeHtml(cleanStr(c.soDienThoai))}</small></td>
+                <td class="${currentPaymentMode==='sale'?saleCls:cbCls}"><b>${escapeHtml(cleanStr(c.bienSo))}</b><br><small>${escapeHtml(cleanStr(c.soKhung))}</small></td>
+                <td class="${currentPaymentMode==='sale'?saleCls:cbCls}">${Number(c.giaTriXe || 0).toLocaleString()}</td>
+                <td class="${currentPaymentMode==='sale'?saleCls:cbCls} text-danger fw-bold">${Number(c.phiBaoHiem || 0).toLocaleString()}</td>
+                <td class="${currentPaymentMode==='sale'?saleCls:cbCls} text-danger fw-bold">${c.tyLeHoaHong}</td>
+                <td class="${currentPaymentMode==='sale'?saleCls:cbCls} text-primary">${Number(c.tienhoahong || 0).toLocaleString()}</td>
+                <td class="${currentPaymentMode==='sale'?saleCls:cbCls} text-success fw-bold">${Number(c.tienthu || 0).toLocaleString()}</td>
+                <td class="${currentPaymentMode==='sale'?saleCls:cbCls}">${formatDateDisplay(c.hieuLucTu)}</td>
+                <td class="${currentPaymentMode==='sale'?saleCls:cbCls}">${formatDateDisplay(c.hieuLucDen)}</td>
+                ${dynamicColumns}
+                <td><button type="button" onclick="removeCartItem('${safeId}')" class="btn btn-sm btn-outline-danger">Bỏ Chọn</button></td>
             </tr>`;
-        }).join('');
+        });
+    }
+
+    function processCartPayment(type) {
+        if (paymentCart.length === 0) return alert("⚠️ Chưa có hợp đồng nào trong giỏ thanh toán!");
+        if (!verifySecurity()) return;
+        let dateInput = (type === 'sale') ? document.getElementById('cartSaleDate').value : document.getElementById('cartCbDate').value;
+        if (!dateInput) dateInput = new Date().toISOString().split('T')[0];
+
+        db.forEach(c => {
+            if (paymentCart.includes(String(c.id))) {
+                if (type === 'sale') { c.thanhToanSale = "Đã TT"; c.ngaySaleTT = dateInput; }
+                else { c.thanhToan = "Đã TT"; c.ngayThanhToan = dateInput; }
+            }
+        });
+        syncAllToCloud();
+        alert("✅ Xác nhận thanh toán hàng loạt thành công!");
+        paymentCart = [];
+        saveCartLocal();
+        document.getElementById('cartSaleDate').value = '';
+        document.getElementById('cartCbDate').value = '';
+        render(); filterData(); renderCart();
     }
 
     function render() {
+        db.sort((a, b) => new Date(b.hieuLucTu) - new Date(a.hieuLucTu));
+        const aT = document.getElementById('allT'), rT = document.getElementById('renT');
+        aT.innerHTML = ''; rT.innerHTML = '';
+        const now = new Date(); now.setHours(0, 0, 0, 0);
+        const thisYear = now.getFullYear();
+
+        let lastExpiries = {};
+        db.forEach(c => {
+            let key = c.nghiepVu + "_" + (cleanStr(c.bienSo) || cleanStr(c.soKhung) || cleanStr(c.tenKhach)).toLowerCase();
+            let p = c.hieuLucDen ? c.hieuLucDen.split('-') : [];
+            if (p.length === 3) {
+                let d = new Date(p[0], p[1] - 1, p[2]);
+                if (!lastExpiries[key] || d > lastExpiries[key].date) lastExpiries[key] = { date: d, data: c };
+            }
+        });
+
+        db.forEach((c, i) => {
+            let ttSale = c.thanhToanSale === "Đã TT" ? "Đã TT" : "Chưa TT";
+            let ttCB = c.thanhToan === "Đã TT" ? "Đã TT" : "Chưa TT";
+            let saleCls = ttSale === "Chưa TT" ? "bg-unpaid" : "";
+            let cbCls = ttCB === "Chưa TT" ? "bg-unpaid" : "";
+            let isChecked = paymentCart.includes(String(c.id)) ? 'checked' : '';
+            let safeId = escapeHtml(c.id);
+
+            aT.innerHTML += `<tr class="text-center align-middle val-row" data-id="${safeId}">
+                <td class="${saleCls} stt-col">${i+1}</td>
+                <td class="${saleCls} bg-light"><input type="checkbox" class="form-check-input chk-large cart-chk" data-id="${safeId}" onchange="toggleCart('${safeId}', this.checked, this)" ${isChecked}></td>
+                <td class="${saleCls} val-nghiepvu">${escapeHtml(c.nghiepVu)}</td>
+                <td class="${saleCls} text-start"><b>${escapeHtml(cleanStr(c.tenKhach))}</b><br><small>${escapeHtml(cleanStr(c.soDienThoai))}</small></td>
+                <td class="${saleCls}"><b>${escapeHtml(cleanStr(c.bienSo))}</b><br><small>${escapeHtml(cleanStr(c.soKhung))}</small></td>
+                <td class="${saleCls}">${Number(c.giaTriXe || 0).toLocaleString()}</td>
+                <td class="${saleCls} text-danger fw-bold">${Number(c.phiBaoHiem || 0).toLocaleString()}</td>
+                <td class="${saleCls}"><input type="number" step="0.1" class="input-ghi-chu text-danger fw-bold" value="${c.tyLeHoaHong}" onchange="updateField('${safeId}', 'tyLeHoaHong', this.value)"></td>
+                <td class="${saleCls} text-primary">${Number(c.tienhoahong || 0).toLocaleString()}</td>
+                <td class="${saleCls} text-success fw-bold">${Number(c.tienthu || 0).toLocaleString()}</td>
+                <td class="${saleCls}">${formatDateDisplay(c.hieuLucTu)}</td><td class="${saleCls}">${formatDateDisplay(c.hieuLucDen)}</td>
+                <td class="${saleCls}"><input type="text" class="input-ghi-chu text-primary val-sale" value="${escapeHtml(c.tenSale)}" onchange="updateField('${safeId}', 'tenSale', this.value)"></td>
+                <td class="${saleCls}"><select class="form-select-inline val-sale-tt ${ttSale==='Đã TT'?'text-success':'text-danger'}" onchange="updateField('${safeId}', 'thanhToanSale', this.value)"><option value="Chưa TT" ${ttSale==='Chưa TT'?'selected':''}>Chưa TT</option><option value="Đã TT" ${ttSale==='Đã TT'?'selected':''}>Đã TT</option></select></td>
+                <td class="${saleCls}"><input type="date" class="input-ghi-chu val-sale-date" value="${escapeHtml(c.ngaySaleTT)}" onchange="updateField('${safeId}', 'ngaySaleTT', this.value)"></td>
+                <td class="${cbCls} val-cb">${escapeHtml(c.canBo)}</td>
+                <td class="${cbCls}"><select class="form-select-inline val-cb-tt ${ttCB==='Đã TT'?'text-success':'text-danger'}" onchange="updateField('${safeId}', 'thanhToan', this.value)"><option value="Chưa TT" ${ttCB==='Chưa TT'?'selected':''}>Chưa TT</option><option value="Đã TT" ${ttCB==='Đã TT'?'selected':''}>Đã TT</option></select></td>
+                <td class="${cbCls}"><input type="date" class="input-ghi-chu val-cb-date" value="${escapeHtml(c.ngayThanhToan)}" onchange="updateField('${safeId}', 'ngayThanhToan', this.value)"></td>
+                <td class="${cbCls}"><input type="text" class="input-ghi-chu" value="${escapeHtml(c.ghiChu)}" onchange="updateField('${safeId}', 'ghiChu', this.value)"></td>
+                <td><button type="button" onclick="del('${safeId}')" class="btn btn-sm btn-outline-danger">Xóa</button></td>
+            </tr>`;
+        });
+
+        let renIndex = 1;
+        Object.values(lastExpiries).forEach(item => {
+            let c = item.data;
+            if (!c.hieuLucDen) return;
+            let p = c.hieuLucDen.split('-');
+            let dDen = new Date(p[0], p[1] - 1, p[2]);
+            let diffReal = Math.round((dDen - now) / 86400000);
+            let diffToAlert = null, statusText = "", badgeCls = "", targetDateStr = "", filterTag = "";
+
+            if (diffReal > 30) return;
+            else if (diffReal >= -5 && diffReal <= 30) {
+                diffToAlert = diffReal; targetDateStr = c.hieuLucDen;
+                if (diffReal >= 0) { statusText = "Sắp hết hạn"; badgeCls = "bg-warning text-dark"; filterTag = "sap_het"; }
+                else { statusText = "Vừa hết hạn"; badgeCls = "bg-danger"; filterTag = "da_het"; }
+            } else if (diffReal < -5) {
+                let annYear = thisYear;
+                let anniversaryThisYear = new Date(thisYear, dDen.getMonth(), dDen.getDate());
+                let diffAnniversary = Math.round((anniversaryThisYear - now) / 86400000);
+                if (diffAnniversary < -30) {
+                    annYear = thisYear + 1;
+                    let anniversaryNextYear = new Date(annYear, dDen.getMonth(), dDen.getDate());
+                    diffAnniversary = Math.round((anniversaryNextYear - now) / 86400000);
+                }
+                if (diffAnniversary >= -5 && diffAnniversary <= 30) {
+                    diffToAlert = diffAnniversary; statusText = "Khách cũ tới chu kỳ"; badgeCls = "bg-secondary"; filterTag = "ky_niem";
+                    let mm = String(dDen.getMonth() + 1).padStart(2, '0');
+                    let dd = String(dDen.getDate()).padStart(2, '0');
+                    targetDateStr = `${annYear}-${mm}-${dd}`;
+                } else return;
+            }
+
+            if (diffToAlert !== null) {
+                let textDays = diffToAlert >= 0 ? `còn ${diffToAlert}` : `quá ${Math.abs(diffToAlert)}`;
+                let ttSale = c.thanhToanSale === "Đã TT" ? "Đã TT" : "Chưa TT";
+                let ttCB = c.thanhToan === "Đã TT" ? "Đã TT" : "Chưa TT";
+                let saleCls = ttSale === "Chưa TT" ? "bg-unpaid" : "";
+                let cbCls = ttCB === "Chưa TT" ? "bg-unpaid" : "";
+                let safeId = escapeHtml(c.id);
+
+                rT.innerHTML += `<tr class="text-center align-middle val-ren-row" data-df="${diffToAlert}" data-id="${safeId}" data-target-date="${targetDateStr}" data-filter-tag="${filterTag}">
+                    <td class="${saleCls}">${renIndex++}</td>
+                    <td class="${saleCls} val-nghiepvu">${escapeHtml(c.nghiepVu)}</td>
+                    <td class="${saleCls} text-start val-ren-name"><b>${escapeHtml(cleanStr(c.tenKhach))}</b><br><small>${escapeHtml(cleanStr(c.soDienThoai))}</small></td>
+                    <td class="${saleCls} val-ren-bienso"><b>${escapeHtml(cleanStr(c.bienSo))}</b><br><small>${escapeHtml(cleanStr(c.soKhung))}</small></td>
+                    <td class="${saleCls}">${Number(c.giaTriXe || 0).toLocaleString()}</td>
+                    <td class="${saleCls} text-danger fw-bold">${Number(c.phiBaoHiem || 0).toLocaleString()}</td>
+                    <td class="${saleCls}"><input type="number" step="0.1" class="input-ghi-chu text-danger fw-bold" value="${c.tyLeHoaHong}" onchange="updateField('${safeId}', 'tyLeHoaHong', this.value)"></td>
+                    <td class="${saleCls} text-primary">${Number(c.tienhoahong || 0).toLocaleString()}</td>
+                    <td class="${saleCls} text-success fw-bold">${Number(c.tienthu || 0).toLocaleString()}</td>
+                    <td class="${saleCls}">${formatDateDisplay(c.hieuLucTu)}</td>
+                    <td class="${saleCls} val-ren-date">${formatDateDisplay(c.hieuLucDen)}</td>
+                    <td class="${saleCls}"><input type="text" class="input-ghi-chu text-primary val-sale" value="${escapeHtml(c.tenSale)}" onchange="updateField('${safeId}', 'tenSale', this.value)"></td>
+                    <td class="${saleCls}"><select class="form-select-inline val-sale-tt ${ttSale==='Đã TT'?'text-success':'text-danger'}" onchange="updateField('${safeId}', 'thanhToanSale', this.value)"><option value="Chưa TT" ${ttSale==='Chưa TT'?'selected':''}>Chưa TT</option><option value="Đã TT" ${ttSale==='Đã TT'?'selected':''}>Đã TT</option></select></td>
+                    <td class="${saleCls}"><input type="date" class="input-ghi-chu val-sale-date" value="${escapeHtml(c.ngaySaleTT)}" onchange="updateField('${safeId}', 'ngaySaleTT', this.value)"></td>
+                    <td class="${cbCls} val-cb">${escapeHtml(c.canBo)}</td>
+                    <td class="${cbCls}"><select class="form-select-inline val-cb-tt ${ttCB==='Đã TT'?'text-success':'text-danger'}" onchange="updateField('${safeId}', 'thanhToan', this.value)"><option value="Chưa TT" ${ttCB==='Chưa TT'?'selected':''}>Chưa TT</option><option value="Đã TT" ${ttCB==='Đã TT'?'selected':''}>Đã TT</option></select></td>
+                    <td class="${cbCls}"><input type="date" class="input-ghi-chu val-cb-date" value="${escapeHtml(c.ngayThanhToan)}" onchange="updateField('${safeId}', 'ngayThanhToan', this.value)"></td>
+                    <td class="${cbCls}"><input type="text" class="input-ghi-chu" value="${escapeHtml(c.ghiChu)}" onchange="updateField('${safeId}', 'ghiChu', this.value)"></td>
+                    <td><span class="badge ${badgeCls}">${statusText}<br>(${textDays} ngày)</span></td>
+                    <td><button type="button" onclick="del('${safeId}')" class="btn btn-sm btn-outline-danger">Xóa</button></td>
+                </tr>`;
+            }
+        });
         filterData();
-        filterRenData();
         renderCart();
     }
 
-    function applyStickyColumns() {}
+    function filterData() {
+        const kSearch = document.getElementById('searchAll').value.toLowerCase();
+        const kNghiepVu = document.getElementById('filterNghiepVu').value;
+        const kSale = document.getElementById('filterSaleName').value.toLowerCase();
+        const kCB = document.getElementById('filterCanBoName').value.toLowerCase();
+        const kSaleTT = document.getElementById('filterSaleTT').value;
+        const kCbTT = document.getElementById('filterCanBoTT').value;
+        const kSaleDate = document.getElementById('filterSaleDate').value;
+        const kCbDate = document.getElementById('filterCbDate').value;
+        const kDoanhThuTu = document.getElementById('filterDoanhThuTu').value;
+        const kDoanhThuDen = document.getElementById('filterDoanhThuDen').value;
+
+        let visibleCount = 0, tPhi = 0, tThu = 0;
+
+        document.querySelectorAll('#allT tr.val-row').forEach(r => {
+            let rowFullText = r.innerText.toLowerCase();
+            r.querySelectorAll('input, select').forEach(el => rowFullText += ' ' + (el.value || '').toLowerCase());
+
+            let nghiepVu = r.querySelector('.val-nghiepvu').innerText;
+            let saleName = (r.querySelector('.val-sale').value || '').toLowerCase();
+            let cbName = (r.querySelector('.val-cb').innerText || '').toLowerCase();
+            let saleTT = r.querySelector('.val-sale-tt').value;
+            let cbTT = r.querySelector('.val-cb-tt').value;
+            let saleDate = r.querySelector('.val-sale-date').value;
+            let cbDate = r.querySelector('.val-cb-date').value;
+
+            let cId = r.getAttribute('data-id');
+            let rowData = db.find(x => String(x.id) === String(cId));
+            let hieuLucTuDate = rowData ? rowData.hieuLucTu : "";
+
+            let match = (kSearch === '' || rowFullText.includes(kSearch))
+                && (kNghiepVu === '' || nghiepVu === kNghiepVu)
+                && (kSale === '' || saleName.includes(kSale))
+                && (kCB === '' || cbName.includes(kCB))
+                && (kSaleTT === '' || saleTT === kSaleTT)
+                && (kCbTT === '' || cbTT === kCbTT)
+                && (kSaleDate === '' || saleDate === kSaleDate)
+                && (kCbDate === '' || cbDate === kCbDate)
+                && (kDoanhThuTu === '' || hieuLucTuDate >= kDoanhThuTu)
+                && (kDoanhThuDen === '' || hieuLucTuDate <= kDoanhThuDen);
+
+            if (match) {
+                r.style.display = '';
+                visibleCount++;
+                r.querySelector('.stt-col').innerText = visibleCount;
+                if (rowData) { tPhi += Number(rowData.phiBaoHiem || 0); tThu += Number(rowData.tienthu || 0); }
+            } else {
+                r.style.display = 'none';
+            }
+        });
+
+        document.getElementById('statTotalRows').innerText = visibleCount;
+        document.getElementById('statTotalPhi').innerText = tPhi.toLocaleString() + ' ₫';
+        document.getElementById('statTotalThu').innerText = tThu.toLocaleString() + ' ₫';
+    }
+
+    function quickRenFilter(type, btnElement) {
+        activeQuickRenType = type;
+        let buttons = btnElement.parentElement.querySelectorAll('button');
+        buttons.forEach(b => { b.classList.remove('active'); b.style.boxShadow = "none"; });
+        btnElement.classList.add('active');
+        btnElement.style.boxShadow = "0 0 8px rgba(0,0,0,0.3)";
+        filterRenData();
+    }
+
+    function filterRenData() {
+        const kText = document.getElementById('searchRenText').value.toLowerCase();
+        const timeType = document.getElementById('searchRenTimeType').value;
+        const valFrom = document.getElementById('searchRenDateFrom').value;
+        const valTo = document.getElementById('searchRenDateTo').value;
+        const isFiltering = (kText !== '' || valFrom !== '' || valTo !== '' || activeQuickRenType !== 'all');
+
+        document.querySelectorAll('#renT tr.val-ren-row').forEach(r => {
+            let name = r.querySelector('.val-ren-name').innerText.toLowerCase();
+            let bienso = r.querySelector('.val-ren-bienso').innerText.toLowerCase();
+            let tag = r.getAttribute('data-filter-tag');
+            let dateStr = r.getAttribute('data-target-date');
+            let matchDate = true;
+            if (dateStr) {
+                let dParts = dateStr.split('-');
+                if (dParts.length === 3) {
+                    let compareVal = timeType === 'month' ? `${dParts[0]}-${dParts[1]}` : (timeType === 'number' ? `${dParts[0]}` : dateStr);
+                    if (valFrom !== '' && compareVal < valFrom) matchDate = false;
+                    if (valTo !== '' && compareVal > valTo) matchDate = false;
+                }
+            }
+            let matchText = kText === '' || name.includes(kText) || bienso.includes(kText);
+            let matchQuickFilter = (activeQuickRenType === 'all') || (activeQuickRenType === tag);
+            r.style.display = (!isFiltering || (matchText && matchDate && matchQuickFilter)) ? '' : 'none';
+        });
+    }
 
     function exportExcel() {
-        const rows = db.map((r, i) => ({
-            STT: i + 1,
-            'Ngày cập nhật': formatDateDisplay(r.ngayCapNhat),
-            'Nghiệp vụ': r.nghiepVu,
-            'Tên khách hàng': r.tenKhach,
-            'Địa chỉ': r.diaChi,
-            'Số điện thoại': r.soDienThoai,
-            'Biển số': r.bienSo,
-            'Số khung': r.soKhung,
-            'Giá trị xe': r.giaTriXe,
-            'Phí BH': r.phiBaoHiem,
-            '% HH': r.tyLeHoaHong,
-            'Tiền HH': r.tienHoaHong,
-            'Tiền Thu': r.tienThu,
-            'Từ ngày': formatDateDisplay(r.hieuLucTu),
-            'Đến ngày': formatDateDisplay(r.hieuLucDen),
-            'Tên Sale': r.tenSale,
-            'TT của Sale': r.thanhToanSale,
-            'Ngày Sale TT': formatDateDisplay(r.ngaySaleTT),
-            'Cán bộ': r.canBo,
-            'TT Cho Cán bộ': r.thanhToan,
-            'Ngày TT CB': formatDateDisplay(r.ngayThanhToan),
-            'Ghi chú': r.ghiChu
-        }));
-        const ws = XLSX.utils.json_to_sheet(rows);
-        const wb = XLSX.utils.book_new();
-        XLSX.utils.book_append_sheet(wb, ws, 'KhachHangPTI');
-        XLSX.writeFile(wb, `DanhSach_KH_PTI_V33_4_46.xlsx`);
+        let isRenTab = document.getElementById('renewal-tab').classList.contains('active');
+        let isPaymentTab = document.getElementById('payment-tab').classList.contains('active');
+        let tableSelector = isPaymentTab ? '#cartT tr' : (isRenTab ? '#renT tr.val-ren-row' : '#allT tr.val-row');
+        let fileName = isPaymentTab
+            ? (currentPaymentMode === 'sale' ? "BaoHiem_PTI_ThanhToan_SALE.xlsx" : "BaoHiem_PTI_ThanhToan_CANBO.xlsx")
+            : (isRenTab ? "BaoHiem_PTI_DanhSachTaiTuc.xlsx" : "BaoHiem_PTI_TongHop.xlsx");
+
+        let dataToExport = isPaymentTab
+            ? db.filter(c => paymentCart.includes(String(c.id)))
+            : db.filter(c => Array.from(document.querySelectorAll(tableSelector)).filter(r => r.style.display !== 'none').map(r => r.getAttribute('data-id')).includes(String(c.id)));
+
+        if (dataToExport.length === 0) return alert("⚠️ Không có dữ liệu nào để xuất file Excel!");
+
+        const exportData = dataToExport.map((c, i) => {
+            const fmt = (d) => { if (!d) return ''; let p = d.split('-'); return p.length === 3 ? `${p[2]}/${p[1]}/${p[0]}` : d; };
+            let phiBH = Number(c.phiBaoHiem || 0); let phiTruoc = Math.round(phiBH / 1.1);
+            let tienHH = c.tienhoahong !== undefined && c.tienhoahong !== "" ? Number(c.tienhoahong) : Math.round(phiTruoc * (Number(c.tyLeHoaHong || 0) / 100));
+            let tienThu = c.tienthu !== undefined && c.tienthu !== "" ? Number(c.tienthu) : (phiBH - tienHH);
+            let ttSaleStatus = c.thanhToanSale || (c.ngaySaleTT ? "Đã TT" : "Chưa TT");
+            if (ttSaleStatus === "Đã thanh toán") ttSaleStatus = "Đã TT";
+            if (ttSaleStatus === "Chưa thanh toán" || ttSaleStatus === "Chưa") ttSaleStatus = "Chưa TT";
+
+            let rowData = {
+                "STT": i + 1, "NGÀY THÁNG": fmt(c.ngayCapNhat), "NGHIỆP VỤ": c.nghiepVu, "TÊN CHỦ XE": cleanStr(c.tenKhach), "Địa chỉ": c.diaChi,
+                "BKS/SK-SM": cleanStr(c.bienSo) || cleanStr(c.soKhung), "SĐT KH": cleanStr(c.soDienThoai), "Hiệu lực": `${fmt(c.hieuLucTu)} - ${fmt(c.hieuLucDen)}`,
+                "PHÍ BH CÓ VAT": phiBH, "HOA HỒNG": tienHH, "THU": tienThu
+            };
+            if (isPaymentTab) {
+                if (currentPaymentMode === 'sale') { rowData["SALE"] = c.tenSale; rowData["TÌNH TRẠNG TT SALE"] = ttSaleStatus; rowData["Ngày thu Sale"] = fmt(c.ngaySaleTT); }
+                else { rowData["Cán bộ"] = c.canBo; rowData["TT CHO CÁN BỘ"] = c.thanhToan; rowData["Ngày TT Cán bộ"] = fmt(c.ngayThanhToan); }
+                rowData["Ghi chú"] = c.ghiChu;
+            } else {
+                rowData["SALE"] = c.tenSale; rowData["TÌNH TRẠNG TT SALE"] = ttSaleStatus; rowData["Ngày thu Sale"] = fmt(c.ngaySaleTT);
+                rowData["Cán bộ"] = c.canBo; rowData["TT CHO CÁN BỘ"] = c.thanhToan; rowData["Ngày TT Cán bộ"] = fmt(c.ngayThanhToan); rowData["Ghi chú"] = c.ghiChu;
+                if (isRenTab) {
+                    let domRow = document.querySelector(`#renT tr.val-ren-row[data-id='${CSS.escape(String(c.id))}']`);
+                    rowData["NGÀY KỶ NIỆM (TÁI TỤC)"] = fmt(domRow ? domRow.getAttribute('data-target-date') : '');
+                    rowData["TRẠNG THÁI"] = domRow ? domRow.querySelector('.badge').innerText.replace(/\n/g, ' ') : '';
+                }
+            }
+            return rowData;
+        });
+
+        const ws = XLSX.utils.json_to_sheet(exportData);
+        const wb = XLSX.utils.book_new(); XLSX.utils.book_append_sheet(wb, ws, "Data");
+        XLSX.writeFile(wb, fileName);
     }
 
     function exportContactsVCF() {
-        const contacts = db.filter(r => r.soDienThoai && r.tenKhach);
-        if (!contacts.length) return alert("Không có khách hàng nào có số điện thoại để xuất VCF!");
-        const vcf = contacts.map(r => [
-            'BEGIN:VCARD',
-            'VERSION:3.0',
-            `FN:${r.tenKhach} (${r.bienSo || r.nghiepVu})`,
-            `TEL;TYPE=CELL:${r.soDienThoai.replace(/\D/g, '')}`,
-            r.diaChi ? `ADR;TYPE=HOME:;;${r.diaChi}` : '',
-            `NOTE:Nghiep vu: ${r.nghiepVu} | Han: ${formatDateDisplay(r.hieuLucDen)}`,
-            'END:VCARD'
-        ].filter(Boolean).join('\r\n')).join('\r\n');
+        let isRenTab = document.getElementById('renewal-tab').classList.contains('active');
+        let isPaymentTab = document.getElementById('payment-tab').classList.contains('active');
+        let tableSelector = isPaymentTab ? '#cartT tr' : (isRenTab ? '#renT tr.val-ren-row' : '#allT tr.val-row');
+        let fileName = isPaymentTab ? "DanhBa_PTI_ThanhToan.vcf" : (isRenTab ? "DanhBa_PTI_TaiTuc.vcf" : "DanhBa_PTI_TongHop.vcf");
 
-        const blob = new Blob([vcf], { type: 'text/vcard;charset=utf-8;' });
-        const url = URL.createObjectURL(blob);
-        const a = document.createElement('a');
-        a.href = url;
-        a.download = 'DanhBa_KhachHang_PTI.vcf';
-        a.click();
-        URL.revokeObjectURL(url);
+        let dataToExport = isPaymentTab
+            ? db.filter(c => paymentCart.includes(String(c.id)))
+            : db.filter(c => Array.from(document.querySelectorAll(tableSelector)).filter(r => r.style.display !== 'none').map(r => r.getAttribute('data-id')).includes(String(c.id)));
+
+        if (dataToExport.length === 0) return alert("⚠️ Không có dữ liệu khách hàng nào để xuất danh bạ!");
+        let vcfContent = "";
+        dataToExport.forEach(c => {
+            if (!c.tenKhach || !c.soDienThoai) return;
+            let note = `Biển số: ${cleanStr(c.bienSo) || 'N/A'}\\nSố khung: ${cleanStr(c.soKhung) || 'N/A'}\\nHiệu lực BH từ: ${c.hieuLucTu || 'N/A'}`;
+            vcfContent += "BEGIN:VCARD\nVERSION:3.0\n" + `FN:${cleanStr(c.tenKhach)}\nTEL;TYPE=CELL:${cleanStr(c.soDienThoai)}\n` + (c.diaChi ? `ADR;TYPE=HOME:;;${c.diaChi};;;;\n` : "") + `NOTE:${note}\nEND:VCARD\n`;
+        });
+        if (vcfContent === "") return alert("⚠️ Các khách hàng được chọn không có Số điện thoại hợp lệ để tạo danh bạ.");
+        const blob = new Blob([vcfContent], { type: 'text/vcard;charset=utf-8;' });
+        const link = document.createElement("a"); link.setAttribute("href", URL.createObjectURL(blob));
+        link.setAttribute("download", fileName);
+        document.body.appendChild(link); link.click(); document.body.removeChild(link);
+    }
+
+    function changeRenTimeType() {
+        let t = document.getElementById('searchRenTimeType').value;
+        let inputFrom = document.getElementById('searchRenDateFrom');
+        let inputTo = document.getElementById('searchRenDateTo');
+        inputFrom.type = t; inputTo.type = t;
+        if (t === 'number') { inputFrom.placeholder = "Năm (VD: 2025)"; inputTo.placeholder = "Năm (VD: 2026)"; }
+        else { inputFrom.placeholder = ""; inputTo.placeholder = ""; }
+        inputFrom.value = ''; inputTo.value = ''; filterRenData();
     }
 </script>
 </body>
